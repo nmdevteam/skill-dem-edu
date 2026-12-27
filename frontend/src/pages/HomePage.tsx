@@ -1,0 +1,467 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { SiteLayout } from '../components/SiteLayout';
+import { SeoHead } from '../components/SeoHead';
+import { HeroSection } from '../sections/HeroSection';
+import { HowItWorksSection } from '../sections/HowItWorksSection';
+import { PROGRAMMES, SERVICES, WHY_CHOOSE_FEATURES } from '../data/content';
+import { BLOG_POSTS } from '../data/blogs';
+import { fadeUp, staggerContainer, viewportOnce } from '../animations/motion';
+
+const HOME_PROGRAMME_TABS = [
+  { id: 'all', label: `All (${PROGRAMMES.length})` },
+  { id: 'domestic', label: 'Domestic (India)' },
+  { id: 'abroad', label: 'Study Abroad' },
+] as const;
+
+export const HomePage: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<'all' | 'domestic' | 'abroad'>('all');
+
+  const visibleProgrammes = useMemo(() => {
+    if (activeTab === 'all') return PROGRAMMES.slice(0, 6);
+    return PROGRAMMES.filter((item) => item.scope === activeTab);
+  }, [activeTab]);
+
+  return (
+    <SiteLayout>
+      {({ openEnquiry }) => (
+        <>
+          <SeoHead
+            title="Skill Dem | Domestic Education Consultancy in Malappuram, Kerala & India"
+            description="Skill Dem is a domestic education consultancy agency in Malappuram, Kerala serving students and parents across India with course selection, college discovery, and admission guidance."
+            keywords="education consultancy Malappuram, education consultancy Kerala, domestic education consultancy India, college admission guidance Kerala, healthcare course guidance India, Skill Dem"
+            path="/"
+          />
+
+          <HeroSection onOpenEnquiry={() => openEnquiry()} />
+
+          {/* Animated Agency Pillars Strip */}
+          <section className="relative border-y border-line bg-mint-soft py-10 lg:py-12">
+            <div className="section-container">
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {[
+                  {
+                    icon: 'bx-map-pin',
+                    title: 'Malappuram & India',
+                    text: 'Local support in Kerala with domestic guidance across India.',
+                  },
+                  {
+                    icon: 'bx-conversation',
+                    title: '1-on-1 Counselling',
+                    text: 'Focused discussions welcoming both students and parents.',
+                  },
+                  {
+                    icon: 'bx-plus-medical',
+                    title: 'Medical & Allied Focus',
+                    text: 'Guidance across Medical, Nursing, Engineering & Abroad.',
+                  },
+                  {
+                    icon: 'bx-shield-quarter',
+                    title: 'Transparent Advice',
+                    text: 'Clear educational information with zero fabricated guarantees.',
+                  },
+                ].map((item) => (
+                  <motion.div
+                    key={item.title}
+                    variants={fadeUp}
+                    whileHover={{ y: -4 }}
+                    className="group flex items-start gap-3.5 rounded-2xl border border-line/80 bg-white p-4 shadow-soft transition hover:border-mint hover:shadow-card"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mint-light text-teal-primary transition-colors duration-300 group-hover:bg-teal-primary group-hover:text-white">
+                      <i className={`bx ${item.icon} text-2xl`} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="font-heading text-sm font-bold text-navy">{item.title}</h2>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{item.text}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Services Preview */}
+          <section className="relative overflow-hidden bg-white py-16 lg:py-24">
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: [0, 14, 0], y: [0, -10, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-mint-light/70 blur-3xl"
+            />
+            <div className="section-container relative z-10">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+              >
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+                    <i className="bx bx-briefcase text-sm" aria-hidden="true" />
+                    Consultancy Services
+                  </span>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                    End-to-End Domestic Education Guidance
+                  </h2>
+                </div>
+                <Link
+                  to="/services"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-mint-soft px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-teal-primary hover:bg-mint-light hover:text-teal-primary"
+                >
+                  View All {SERVICES.length} Services
+                  <i className="bx bx-right-arrow-alt text-lg transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </motion.div>
+
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              >
+                {SERVICES.slice(0, 6).map((service, idx) => (
+                  <motion.article
+                    key={service.id}
+                    variants={fadeUp}
+                    whileHover={{ y: -6 }}
+                    transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+                    className="group relative flex h-full flex-col rounded-3xl border border-line bg-white p-7 shadow-soft transition-colors hover:border-mint hover:shadow-card"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-light text-teal-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-teal-primary group-hover:text-white">
+                        <i className={`bx ${service.icon} text-2xl`} aria-hidden="true" />
+                      </span>
+                      <span className="font-heading text-xs font-extrabold tracking-widest text-mint">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-heading text-lg font-bold text-navy">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
+                      {service.description}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openEnquiry(service.enquiryPurpose)}
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary transition hover:text-navy"
+                    >
+                      Enquire Now
+                      <i className="bx bx-right-arrow-alt text-lg transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </button>
+                  </motion.article>
+                ))}
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Interactive Programme Explorer Preview */}
+          <section className="relative overflow-hidden bg-mint-gradient py-16 lg:py-24">
+            <div className="section-container relative z-10">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+              >
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+                    <i className="bx bx-book-bookmark text-sm" aria-hidden="true" />
+                    Programmes Directory
+                  </span>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                    Study Pathways in India &amp; Abroad
+                  </h2>
+                </div>
+                <Link
+                  to="/courses"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                >
+                  Open All {PROGRAMMES.length} Programmes
+                  <i className="bx bx-right-arrow-alt text-lg transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </motion.div>
+
+              <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter home programmes">
+                {HOME_PROGRAMME_TABS.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
+                        isActive ? 'text-white' : 'bg-white/85 text-body hover:bg-white hover:text-navy'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="homeProgrammeTabPill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-xl bg-teal-gradient shadow-button"
+                        />
+                      )}
+                      <span className="relative z-10">{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <AnimatePresence mode="popLayout">
+                  {visibleProgrammes.map((item) => (
+                    <motion.article
+                      key={item.id}
+                      layout
+                      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96, y: -8 }}
+                      transition={{ duration: 0.28 }}
+                      whileHover={{ y: -5 }}
+                      className="group flex flex-col overflow-hidden rounded-3xl border border-white/80 bg-white shadow-soft transition-shadow hover:shadow-card"
+                    >
+                      <div className="relative h-40 overflow-hidden bg-mint-soft">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent"
+                        />
+                        <span
+                          className={`absolute left-3.5 top-3.5 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${
+                            item.scope === 'domestic' ? 'bg-teal-primary text-white' : 'bg-navy text-mint'
+                          }`}
+                        >
+                          {item.studyType}
+                        </span>
+                      </div>
+                      <div className="flex flex-1 flex-col p-6">
+                        <p className="text-[11px] font-semibold text-teal-primary">
+                          {item.specializationsCount} Specializations
+                        </p>
+                        <h3 className="mt-1 font-heading text-lg font-bold text-navy">{item.title}</h3>
+                        <p className="mt-2 flex-1 text-xs leading-relaxed text-muted">{item.summary}</p>
+                        <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
+                          <Link to="/courses" className="text-xs font-semibold text-navy hover:text-teal-primary">
+                            View criteria
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => openEnquiry('Course Selection Guidance', item.title)}
+                            className="rounded-full bg-mint-light px-3.5 py-1.5 text-xs font-semibold text-teal-primary transition hover:bg-teal-primary hover:text-white"
+                          >
+                            Enquire Now
+                          </button>
+                        </div>
+                      </div>
+                    </motion.article>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Upgraded Scroll-Linked 4-Step Timeline */}
+          <HowItWorksSection />
+
+          {/* Latest Insights / Blog Preview */}
+          <section className="border-t border-line bg-mint-soft/60 py-16 lg:py-24">
+            <div className="section-container">
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+                    <i className="bx bx-news text-sm" aria-hidden="true" />
+                    Latest Insights
+                  </span>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                    Guides for Students &amp; Parents
+                  </h2>
+                </div>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                >
+                  Read All Articles
+                  <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-10 grid gap-6 md:grid-cols-3">
+                {BLOG_POSTS.slice(0, 3).map((post) => (
+                  <motion.article
+                    key={post.slug}
+                    whileHover={{ y: -5 }}
+                    className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition hover:border-mint hover:shadow-card"
+                  >
+                    <div className="relative h-40 overflow-hidden bg-mint-soft">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent"
+                      />
+                      <span className="absolute left-3.5 top-3.5 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal-primary shadow-sm">
+                        {post.category}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <p className="text-[11px] font-medium text-muted">{post.readTime}</p>
+                      <h3 className="mt-1.5 font-heading text-base font-bold leading-snug text-navy group-hover:text-teal-primary">
+                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
+                      <p className="mt-2 flex-1 text-xs leading-relaxed text-body">
+                        {post.excerpt}
+                      </p>
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal-primary"
+                      >
+                        Read Article &rarr;
+                      </Link>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Why Choose Us Compact Highlight */}
+          <section className="bg-white py-16 lg:py-20">
+            <div className="section-container">
+              <div className="grid items-center gap-10 lg:grid-cols-12">
+                <motion.div
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewportOnce}
+                  className="lg:col-span-5"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+                    <i className="bx bx-star text-sm" aria-hidden="true" />
+                    Why Skill Dem
+                  </span>
+                  <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
+                    Honest Guidance for Students &amp; Parents.
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
+                    Every family deserves straight answers, practical course comparisons, and zero
+                    pressure during admission season.
+                  </p>
+                  <Link
+                    to="/why-us"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-primary"
+                  >
+                    See Why Families Choose Us
+                    <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
+                  </Link>
+                </motion.div>
+
+                <motion.div
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewportOnce}
+                  className="grid gap-4 sm:grid-cols-2 lg:col-span-7"
+                >
+                  {WHY_CHOOSE_FEATURES.slice(0, 4).map((feature) => (
+                    <motion.div
+                      key={feature.title}
+                      variants={fadeUp}
+                      whileHover={{ y: -4 }}
+                      className="rounded-2xl border border-line bg-mint-soft/50 p-5 shadow-soft transition hover:border-mint hover:bg-white hover:shadow-card"
+                    >
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-mint-light text-teal-primary">
+                        <i className={`bx ${feature.icon} text-xl`} aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-3 font-heading text-base font-bold text-navy">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-muted">{feature.description}</p>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* Animated Dark Navy CTA Card */}
+          <section className="bg-white pb-16 lg:pb-24">
+            <div className="section-container">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewportOnce}
+                transition={{ duration: 0.6 }}
+                className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center text-white shadow-card sm:px-12 lg:py-20"
+              >
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.4, 0.25] }}
+                  transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-primary blur-3xl"
+                />
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.28, 0.15] }}
+                  transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-mint blur-3xl"
+                />
+
+                <div className="relative z-10">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-mint">
+                    Malappuram, Kerala &bull; India
+                  </span>
+                  <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-extrabold text-white sm:text-4xl">
+                    Ready to Choose the Right Course &amp; College?
+                  </h2>
+                  <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                    Submit a quick enquiry and receive a unique reference ID. Our team will reach
+                    out to guide you step by step.
+                  </p>
+                  <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                    <motion.button
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="button"
+                      onClick={() => openEnquiry()}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-teal-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-button"
+                    >
+                      Get Free Guidance
+                      <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
+                    </motion.button>
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                    >
+                      Visit Contact Page
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </section>
+        </>
+      )}
+    </SiteLayout>
+  );
+};

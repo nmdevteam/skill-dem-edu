@@ -1,0 +1,23 @@
+{
+  "name": "skill-dem-edu",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Skill Dem — Domestic Education Consultancy Website (Firebase Auth + Realtime Database, Cloudflare Pages Ready)",
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "preview": "npm run preview --workspace=frontend",
+    "typecheck": "npm run typecheck --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "format": "prettier --write \"frontend/src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"frontend/src/**/*.{ts,tsx,css}\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

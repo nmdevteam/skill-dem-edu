@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary-teal: #159b83;
+  --color-secondary-teal: #20ae91;
+  --color-mint-green: #b7f0df;
+  --color-light-mint: #e4f6f0;
+  --color-soft-bg: #f3faf8;
+  --color-white: #ffffff;
+  --color-dark-navy: #102a36;
+  --color-body-text: #35474d;
+  --color-muted-text: #71817f;
+  --color-border: #e5efeb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--color-body-text);
+    background-color: var(--color-white);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--color-dark-navy);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-teal-gradient {
+    background: linear-gradient(135deg, var(--color-primary-teal) 0%, var(--color-secondary-teal) 100%);
+  }
+
+  .bg-mint-gradient {
+    background: linear-gradient(180deg, var(--color-soft-bg) 0%, var(--color-light-mint) 100%);
+  }
+
+  .text-teal-gradient {
+    background: linear-gradient(135deg, var(--color-primary-teal) 0%, var(--color-secondary-teal) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Accessible focus skip link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background-color: var(--color-dark-navy);
+  color: var(--color-white);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

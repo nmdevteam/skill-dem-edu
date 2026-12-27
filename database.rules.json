@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "enquiries": {
+      ".read": "auth != null",
+      "$enquiryId": {
+        ".read": "auth != null",
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['referenceId', 'fullName', 'email', 'mobileNumber', 'purpose', 'privacyConsent', 'status', 'createdAt', 'updatedAt'])",
+        "fullName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().contains('@') && newData.val().length <= 255"
+        },
+        "mobileNumber": {
+          ".validate": "newData.isString() && newData.val().length >= 10 && newData.val().length <= 20"
+        },
+        "purpose": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "privacyConsent": {
+          ".validate": "newData.val() === true"
+        },
+        "status": {
+          ".validate": "newData.isString() && (newData.val() === 'New' || newData.val() === 'Contacted' || newData.val() === 'In Progress' || newData.val() === 'Completed' || newData.val() === 'Closed') && (auth != null || newData.val() === 'New')"
+        }
+      }
+    }
+  }
+}
