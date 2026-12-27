@@ -27,7 +27,7 @@ export const TestimonialsSection: React.FC = () => {
           viewport={viewportOnce}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
             <i className="bx bxs-quote-alt-left text-sm" aria-hidden="true" />
             Student Stories
           </span>

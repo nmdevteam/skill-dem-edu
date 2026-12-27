@@ -51,36 +51,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
                 hidden: { opacity: 0, y: 12 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-mint bg-mint-light/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-teal-primary"
+              className="inline-flex items-center gap-2 rounded-full border border-mint bg-mint-light/80 px-4 py-1.5 text-xs font-semibold text-teal-primary"
             >
               <i className="bx bx-compass text-sm" aria-hidden="true" />
               Domestic Education Consultancy in India
             </motion.div>
 
-            <motion.h1
-              variants={{
-                hidden: { opacity: 0, y: 18 },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-                },
-              }}
-              className="mt-5 font-heading font-extrabold leading-[1.06] tracking-tight"
-            >
-              <span className="block text-3xl text-teal-primary sm:text-4xl lg:text-[2.75rem]">
-                One Door.
-              </span>
-              <span className="mt-1 block text-3xl text-teal-primary sm:text-4xl lg:text-[2.75rem]">
-                One Decision.
-              </span>
-              <span className="mt-1 block text-3xl text-teal-primary sm:text-4xl lg:text-[2.75rem]">
-                A Whole New
-              </span>
-              <span className="mt-1 block text-5xl uppercase tracking-tight text-navy sm:text-6xl lg:text-[4.25rem]">
-                FUTURE.
-              </span>
-            </motion.h1>
+            <h1 className="mt-5 font-heading text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
+              {['One Door.', 'One Decision.', 'A Whole New Future.'].map((line, i) => (
+                <span key={line} className="word-mask block">
+                  <span
+                    className={`word-rise ${i === 2 ? 'text-teal-primary' : 'text-navy'}`}
+                    style={{ animationDelay: `${150 + i * 180}ms` }}
+                  >
+                    {line}
+                  </span>
+                </span>
+              ))}
+            </h1>
 
             <motion.p
               variants={{
@@ -147,31 +135,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
             animate="visible"
             className="relative lg:col-span-6"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-line bg-mint-soft p-2 shadow-card sm:p-3">
-              <div className="overflow-hidden rounded-[1.25rem] bg-white">
+            <div className="relative mx-auto max-w-md lg:max-w-[30rem]">
+              <div aria-hidden="true" className="arch absolute -inset-3 border-2 border-mint sm:-inset-4" />
+              <div className="arch relative aspect-[4/5] overflow-hidden bg-mint-light">
                 <img
                   src={heroJourneyImg}
                   alt="Indian student with a backpack stepping through a sunlit open doorway toward a modern college campus"
-                  className="aspect-[4/3] h-auto w-full object-cover object-center"
+                  className="hero-zoom h-full w-full object-cover object-[65%_center]"
                 />
+                <div aria-hidden="true" className="door door-left" />
+                <div aria-hidden="true" className="door door-right" />
               </div>
-
-              {/* Subtle floating journey badge */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute bottom-5 left-5 hidden items-center gap-3 rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-soft backdrop-blur-sm sm:flex"
-              >
+              <div className="float-soft absolute -left-2 bottom-6 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-card sm:-left-8">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint-light text-teal-primary">
                   <i className="bx bx-door-open text-xl" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-heading text-xs font-bold uppercase tracking-wider text-teal-primary">
-                    Guidance First
-                  </p>
+                  <p className="font-heading text-xs font-bold text-teal-primary">Guidance first</p>
                   <p className="text-sm font-semibold text-navy">Student to Professional</p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>

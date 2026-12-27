@@ -144,7 +144,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-navy/10 to-transparent"
                       />
                       <span
-                        className={`absolute left-4 top-4 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${
+                        className={`absolute left-4 top-4 rounded-lg px-2.5 py-1 text-[10px] font-bold shadow-sm ${
                           item.scope === 'domestic'
                             ? 'bg-teal-primary text-white'
                             : 'bg-navy text-mint'
@@ -250,7 +250,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span
-                    className={`inline-flex rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                    className={`inline-flex rounded-lg px-2.5 py-1 text-[10px] font-bold ${
                       activeProgramme.scope === 'domestic'
                         ? 'bg-mint-light text-teal-primary'
                         : 'bg-navy text-mint'
@@ -278,7 +278,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
               <p className="mt-3 text-sm leading-relaxed text-body">{activeProgramme.summary}</p>
 
               <div className="mt-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-navy">
+                <h4 className="text-xs font-bold text-navy">
                   All Degrees &amp; Specialisations ({activeProgramme.degrees.length})
                 </h4>
                 <div className="mt-2.5 flex flex-wrap gap-2">
@@ -295,7 +295,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-line bg-mint-soft/60 p-4">
-                  <h4 className="flex items-center gap-1.5 font-heading text-xs font-bold uppercase tracking-wider text-teal-primary">
+                  <h4 className="flex items-center gap-1.5 font-heading text-xs font-bold text-teal-primary">
                     <i className="bx bx-time-five text-base" aria-hidden="true" />
                     Typical Duration
                   </h4>
@@ -304,7 +304,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
                   </p>
                 </div>
                 <div className="rounded-2xl border border-line bg-mint-soft/60 p-4">
-                  <h4 className="flex items-center gap-1.5 font-heading text-xs font-bold uppercase tracking-wider text-teal-primary">
+                  <h4 className="flex items-center gap-1.5 font-heading text-xs font-bold text-teal-primary">
                     <i className="bx bx-info-circle text-base" aria-hidden="true" />
                     Admission Overview
                   </h4>

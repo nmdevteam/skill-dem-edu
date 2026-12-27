@@ -19,7 +19,7 @@ export const PlatformsSection: React.FC<PlatformsSectionProps> = ({ onOpenEnquir
           viewport={viewportOnce}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
             <i className="bx bx-grid-alt text-sm" aria-hidden="true" />
             Our Ecosystem
           </span>

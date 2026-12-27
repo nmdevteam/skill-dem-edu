@@ -1,10 +1,17 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
     "enquiries": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$enquiryId": {
-        ".read": "auth != null",
-        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".write": "(auth != null && root.child('admins').child(auth.uid).val() === true) || (!data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['referenceId', 'fullName', 'email', 'mobileNumber', 'purpose', 'privacyConsent', 'status', 'createdAt', 'updatedAt'])",
         "fullName": {
           ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 120"
@@ -22,7 +29,28 @@
           ".validate": "newData.val() === true"
         },
         "status": {
-          ".validate": "newData.isString() && (newData.val() === 'New' || newData.val() === 'Contacted' || newData.val() === 'In Progress' || newData.val() === 'Completed' || newData.val() === 'Closed') && (auth != null || newData.val() === 'New')"
+          ".validate": "newData.isString() && (newData.val() === 'New' || newData.val() === 'Contacted' || newData.val() === 'In Progress' || newData.val() === 'Completed' || newData.val() === 'Closed') && ((auth != null && root.child('admins').child(auth.uid).val() === true) || newData.val() === 'New')"
+        },
+        "referenceId": {
+          ".validate": "newData.isString() && newData.val().matches(/^SD-[0-9]{8}-[0-9A-F]{6}$/)"
+        },
+        "courseInterest": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "notes": {
+          ".validate": "(auth != null && root.child('admins').child(auth.uid).val() === true) && newData.isString() && newData.val().length <= 2000"
+        },
+        "createdAt": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "updatedAt": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "$other": {
+          ".validate": false
         }
       }
     }

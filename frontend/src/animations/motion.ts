@@ -1,13 +1,14 @@
 import type { Variants } from 'framer-motion';
 
-export const viewportOnce = { once: true, amount: 0.2 } as const;
+export const viewportOnce = { once: true, amount: 'some', margin: '0px 0px -60px 0px' } as const;
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 36, scale: 0.97 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    scale: 1,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
   },
 };
 

@@ -20,8 +20,8 @@ export default {
         line: 'var(--color-border)',
       },
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        body: ['"Inter"', 'system-ui', 'sans-serif'],
+        heading: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        body: ['"Figtree"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
         soft: '0 8px 30px rgba(16, 42, 54, 0.06)',

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { SiteLayout } from '../components/SiteLayout';
 import { SeoHead } from '../components/SeoHead';
 import { HeroSection } from '../sections/HeroSection';
+import { CourseMarquee } from '../sections/CourseMarquee';
 import { HowItWorksSection } from '../sections/HowItWorksSection';
 import { PROGRAMMES, SERVICES, WHY_CHOOSE_FEATURES } from '../data/content';
 import { BLOG_POSTS } from '../data/blogs';
@@ -35,6 +36,7 @@ export const HomePage: React.FC = () => {
           />
 
           <HeroSection onOpenEnquiry={() => openEnquiry()} />
+          <CourseMarquee />
 
           {/* Animated Agency Pillars Strip */}
           <section className="relative border-y border-line bg-mint-soft py-10 lg:py-12">
@@ -104,7 +106,7 @@ export const HomePage: React.FC = () => {
                 className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
               >
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
                     <i className="bx bx-briefcase text-sm" aria-hidden="true" />
                     Consultancy Services
                   </span>
@@ -175,7 +177,7 @@ export const HomePage: React.FC = () => {
                 className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
               >
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
                     <i className="bx bx-book-bookmark text-sm" aria-hidden="true" />
                     Programmes Directory
                   </span>
@@ -244,7 +246,7 @@ export const HomePage: React.FC = () => {
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent"
                         />
                         <span
-                          className={`absolute left-3.5 top-3.5 rounded-lg px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-sm ${
+                          className={`absolute left-3.5 top-3.5 rounded-lg px-2.5 py-1 text-[10px] font-bold shadow-sm ${
                             item.scope === 'domestic' ? 'bg-teal-primary text-white' : 'bg-navy text-mint'
                           }`}
                         >
@@ -285,7 +287,7 @@ export const HomePage: React.FC = () => {
             <div className="section-container">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
                     <i className="bx bx-news text-sm" aria-hidden="true" />
                     Latest Insights
                   </span>
@@ -320,7 +322,7 @@ export const HomePage: React.FC = () => {
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent"
                       />
-                      <span className="absolute left-3.5 top-3.5 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal-primary shadow-sm">
+                      <span className="absolute left-3.5 top-3.5 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold text-teal-primary shadow-sm">
                         {post.category}
                       </span>
                     </div>
@@ -356,7 +358,7 @@ export const HomePage: React.FC = () => {
                   viewport={viewportOnce}
                   className="lg:col-span-5"
                 >
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
                     <i className="bx bx-star text-sm" aria-hidden="true" />
                     Why Skill Dem
                   </span>
@@ -428,7 +430,7 @@ export const HomePage: React.FC = () => {
                 />
 
                 <div className="relative z-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-mint">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1 text-xs font-semibold text-mint">
                     Malappuram, Kerala &bull; India
                   </span>
                   <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-extrabold text-white sm:text-4xl">

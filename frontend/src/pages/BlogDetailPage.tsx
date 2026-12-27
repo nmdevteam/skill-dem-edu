@@ -66,7 +66,7 @@ export const BlogDetailPage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="inline-flex rounded-lg bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-primary">
+                <span className="inline-flex rounded-lg bg-white/95 px-3 py-1 text-[11px] font-bold text-teal-primary">
                   {post.category}
                 </span>
                 <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
@@ -185,7 +185,7 @@ export const BlogDetailPage: React.FC = () => {
                       to={`/blog/${item.slug}`}
                       className="group rounded-2xl border border-line bg-mint-soft/50 p-5 transition hover:border-mint hover:bg-white hover:shadow-card"
                     >
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-teal-primary">
+                      <span className="text-[11px] font-bold text-teal-primary">
                         {item.category}
                       </span>
                       <h3 className="mt-2 font-heading text-base font-bold text-navy group-hover:text-teal-primary">

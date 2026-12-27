@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
 
           {/* Agency Pages */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
+            <h3 className="font-heading text-sm font-bold text-navy">
               Agency Pages
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
 
           {/* Popular Courses */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
+            <h3 className="font-heading text-sm font-bold text-navy">
               Popular Courses
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
 
           {/* Contact / Service Region */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-navy">
+            <h3 className="font-heading text-sm font-bold text-navy">
               Service Region &amp; Contact
             </h3>
             <ul className="mt-4 space-y-3 text-sm">

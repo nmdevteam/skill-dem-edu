@@ -57,12 +57,18 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary shadow-sm ring-1 ring-line">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary shadow-sm ring-1 ring-line">
             <i className={`bx ${badgeIcon} text-sm`} aria-hidden="true" />
             {badge}
           </span>
           <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-5xl">
-            {title}
+            {title.split(' ').map((word, i) => (
+              <React.Fragment key={i}>
+                <span className="word-mask">
+                  <span className="word-rise" style={{ animationDelay: `${i * 70}ms` }}>{word}</span>
+                </span>{' '}
+              </React.Fragment>
+            ))}
           </h1>
           <p className="mt-4 text-base leading-relaxed text-body sm:text-lg">
             {description}

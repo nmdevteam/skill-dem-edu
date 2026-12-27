@@ -25,7 +25,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white">
       <ScrollProgressBar />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -33,7 +33,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
 
       <Navbar onOpenEnquiry={() => openEnquiry()} />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="page-enter flex-1">
         {typeof children === 'function' ? children({ openEnquiry }) : children}
       </main>
 

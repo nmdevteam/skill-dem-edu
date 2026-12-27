@@ -25,7 +25,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
             viewport={viewportOnce}
             className="lg:col-span-5"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
               <i className="bx bx-message-square-edit text-sm" aria-hidden="true" />
               Quick Enquiry
             </span>

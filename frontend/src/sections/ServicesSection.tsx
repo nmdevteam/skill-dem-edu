@@ -22,7 +22,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary ring-1 ring-line">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
               <i className="bx bx-briefcase text-sm" aria-hidden="true" />
               All {SERVICES.length} Services
             </span>
@@ -135,7 +135,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     <i className={`bx ${activeService.icon} text-2xl`} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-teal-primary">
+                    <p className="text-xs font-semibold text-teal-primary">
                       Skill Dem Service
                     </p>
                     <h3 id="service-detail-title" className="font-heading text-2xl font-bold text-navy">
@@ -156,7 +156,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               <p className="mt-5 text-sm leading-relaxed text-body">{activeService.description}</p>
 
               <div className="mt-6">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-navy">
+                <h4 className="text-xs font-bold text-navy">
                   Key Service Deliverables
                 </h4>
                 <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">

@@ -26,7 +26,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenEnquiry })
         >
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary">
                 <i className="bx bx-phone-call text-sm" aria-hidden="true" />
                 Get In Touch
               </span>

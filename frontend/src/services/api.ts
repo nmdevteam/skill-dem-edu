@@ -256,7 +256,7 @@ export const fetchAdminStats = async (): Promise<EnquiryStats> => {
     return stats;
   } catch (error) {
     const code = (error as { code?: string })?.code || '';
-    if (code === 'PERMISSION_DENIED') {
+    if (code === 'PERMISSION_DENIED' || /permission.denied/i.test(String(error))) {
       throw new ApiError('Permission denied. Please sign in with an authorised staff account.', 401);
     }
     throw new ApiError('Could not load statistics from Firebase Realtime Database.', 500);
@@ -305,7 +305,7 @@ export const fetchAdminEnquiries = async (params: {
     return { items, total: items.length };
   } catch (error) {
     const code = (error as { code?: string })?.code || '';
-    if (code === 'PERMISSION_DENIED') {
+    if (code === 'PERMISSION_DENIED' || /permission.denied/i.test(String(error))) {
       throw new ApiError('Permission denied. Please sign in again.', 401);
     }
     throw new ApiError('Could not load enquiries from Firebase Realtime Database.', 500);
@@ -323,7 +323,7 @@ export const updateAdminEnquiry = async (
 
   await update(targetRef, {
     ...(payload.status ? { status: payload.status } : {}),
-    ...(payload.notes !== undefined ? { notes: payload.notes ? sanitizeText(payload.notes) : null } : {}),
+    ...(payload.notes !== undefined ? { notes: payload.notes ? sanitizeText(payload.notes).slice(0, 2000) : null } : {}),
     updatedAt: now,
   });
 

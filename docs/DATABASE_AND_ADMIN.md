@@ -1,28 +1,15 @@
-# Database & Admin Setup Guide
+# Database & Admin Setup (Firebase)
 
-## 1. PostgreSQL Migration
+## Grant staff access (do this before deploying the rules)
 
-Ensure `DB_DRIVER=postgres` and `DATABASE_URL` are set in `backend/.env`, then run:
+Signing in is not enough to read enquiries. Each staff member must also be on the admin list.
 
-```bash
-npm run migrate --workspace=backend
-```
+1. Firebase console > Authentication > Users: create the user and copy the **User UID**.
+2. Realtime Database > Data: add `admins/<UID>` with the boolean value `true`.
+3. Deploy the rules: `npx firebase-tools deploy --only database`.
 
-This creates:
-- `enquiries` table with status check constraints and performance indexes.
-- `admin_users` table with unique lowercase email index.
+## Recommended console settings
 
-## 2. Create Initial Admin Account
-
-No default or publicly known password is ever bundled in this repository.
-
-Set these environment variables securely (or in your terminal session):
-
-```bash
-export ADMIN_SEED_NAME="Skill Dem Admin"
-export ADMIN_SEED_EMAIL="your-real-admin@yourdomain.com"
-export ADMIN_SEED_PASSWORD="UseAStrongUniquePassword12+Chars"
-npm run seed:admin --workspace=backend
-```
-
-The password is hashed with `crypto.scryptSync` and a unique random salt before storage. Remove `ADMIN_SEED_PASSWORD` from shell history or CI secrets once seeded.
+- Authentication > Settings > User actions: turn off "Enable create (sign-up)".
+- Enable App Check (reCAPTCHA) to limit automated spam on the public enquiry form.
+- Restrict the web API key to your domains in Google Cloud Console.

@@ -42,7 +42,7 @@ export const AboutSection: React.FC = () => {
             viewport={viewportOnce}
             className="lg:col-span-6"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-primary">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
               <i className="bx bx-info-circle text-sm" aria-hidden="true" />
               About Skill Dem
             </span>

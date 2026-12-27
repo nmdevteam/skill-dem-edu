@@ -125,7 +125,7 @@ export const BlogPage: React.FC = () => {
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-navy/10 to-transparent"
                         />
-                        <span className="absolute left-4 top-4 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal-primary shadow-sm">
+                        <span className="absolute left-4 top-4 rounded-lg bg-white/95 px-2.5 py-1 text-[10px] font-bold text-teal-primary shadow-sm">
                           {post.category}
                         </span>
                         <span className="absolute bottom-3 right-3 rounded-lg bg-navy/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
