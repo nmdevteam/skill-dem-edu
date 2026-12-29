@@ -2,136 +2,126 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import heroJourneyImg from '../assets/hero-journey.jpg';
-import { scaleReveal, staggerContainer } from '../animations/motion';
 
 interface HeroSectionProps {
   onOpenEnquiry: () => void;
 }
 
+const QUICK_PATHWAYS = [
+  'Medical & AYUSH',
+  'Nursing & Allied',
+  'Engineering',
+  'Arts & Science',
+  'MBBS Abroad',
+];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-white pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-16"
+      className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white via-white to-mint-soft/70 pb-14 pt-10 sm:pt-14 lg:pb-20 lg:pt-14"
     >
-      {/* Decorative soft mint curved background shape */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-28 h-[520px] w-[520px] rounded-full bg-mint-light/80 blur-3xl lg:h-[680px] lg:w-[680px]"
-      />
+      {/* Subtle architectural hairline arc (restrained, human-crafted motif) */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1440 120"
-        className="pointer-events-none absolute bottom-0 left-0 w-full text-mint-soft"
-        preserveAspectRatio="none"
+        viewBox="0 0 900 900"
+        className="pointer-events-none absolute -right-40 -top-40 hidden h-[680px] w-[680px] text-mint-light/90 lg:block"
+        fill="none"
       >
-        <path
-          fill="currentColor"
-          d="M0,72 C320,130 680,10 1080,68 C1260,94 1370,84 1440,66 L1440,120 L0,120 Z"
-        />
+        <circle cx="450" cy="450" r="320" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="450" cy="450" r="420" stroke="currentColor" strokeWidth="1" />
       </svg>
 
       <div className="section-container relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Content */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-6"
-          >
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 12 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-mint bg-mint-light/80 px-4 py-1.5 text-xs font-semibold text-teal-primary"
-            >
-              <i className="bx bx-compass text-sm" aria-hidden="true" />
-              Domestic Education Consultancy in India
-            </motion.div>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-teal-primary sm:text-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-primary" aria-hidden="true" />
+              Domestic Education Consultancy &bull; Malappuram, Kerala &amp; India
+            </p>
 
-            <h1 className="mt-5 font-heading text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
-              {['One Door.', 'One Decision.', 'A Whole New Future.'].map((line, i) => (
-                <span key={line} className="word-mask block">
-                  <span
-                    className={`word-rise ${i === 2 ? 'text-teal-primary' : 'text-navy'}`}
-                    style={{ animationDelay: `${150 + i * 180}ms` }}
-                  >
-                    {line}
-                  </span>
+            <h1 className="mt-4 font-heading text-[2.5rem] font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-[3.85rem]">
+              <span className="word-mask block">
+                <span className="word-rise text-navy" style={{ animationDelay: '100ms' }}>
+                  One Door. One Decision.
                 </span>
-              ))}
+              </span>
+              <span className="word-mask block">
+                <span className="word-rise text-teal-primary" style={{ animationDelay: '220ms' }}>
+                  A Whole New Future.
+                </span>
+              </span>
             </h1>
 
             <motion.p
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.55 } },
-              }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18 }}
+              className="mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg"
             >
               The right course and the right college can take you from a student with a backpack to
-              a professional with a purpose.
+              a professional with a purpose. We help students and parents compare options calmly—before
+              you commit.
             </motion.p>
 
             <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.55 } },
-              }}
-              className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.28 }}
+              className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5"
             >
-              <Link
-                to="/courses"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-teal-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-button transition hover:-translate-y-0.5 hover:opacity-95 sm:text-base"
-              >
-                Explore Courses
-                <i className="bx bx-right-arrow-alt text-xl transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
               <button
                 type="button"
                 onClick={onOpenEnquiry}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-teal-primary bg-white px-7 py-3.5 text-sm font-semibold text-teal-primary transition hover:bg-mint-light sm:text-base"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-teal-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-button transition hover:-translate-y-0.5 sm:text-base"
               >
-                <i className="bx bx-message-rounded-dots text-lg" aria-hidden="true" />
-                Get Free Guidance
+                Talk to a Counsellor
+                <i
+                  className="bx bx-up-arrow-alt rotate-45 text-xl transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
+              <Link
+                to="/courses"
+                className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-navy underline decoration-mint decoration-2 underline-offset-4 transition hover:text-teal-primary hover:decoration-teal-primary sm:text-base"
+              >
+                Browse India &amp; Abroad Courses
+                <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
+              </Link>
             </motion.div>
 
-            {/* Reassurance strip (verified qualitative statements, no fake metrics) */}
-            <motion.div
-              variants={{
-                hidden: { opacity: 0 },
-                visible: { opacity: 1, transition: { duration: 0.55, delay: 0.25 } },
-              }}
-              className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted sm:text-sm"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <i className="bx bx-check-circle text-base text-teal-primary" aria-hidden="true" />
-                Personalized Counselling
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <i className="bx bx-check-circle text-base text-teal-primary" aria-hidden="true" />
-                Students &amp; Parents Welcome
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <i className="bx bx-check-circle text-base text-teal-primary" aria-hidden="true" />
-                Transparent Guidance
-              </span>
-            </motion.div>
-          </motion.div>
+            <p className="mt-3 text-xs text-muted">
+              No pressure. Just a conversation for students and parents.
+            </p>
 
-          {/* Right Editorial Hero Visual */}
-          <motion.div
-            variants={scaleReveal}
-            initial="hidden"
-            animate="visible"
-            className="relative lg:col-span-6"
-          >
-            <div className="relative mx-auto max-w-md lg:max-w-[30rem]">
-              <div aria-hidden="true" className="arch absolute -inset-3 border-2 border-mint sm:-inset-4" />
-              <div className="arch relative aspect-[4/5] overflow-hidden bg-mint-light">
+            {/* Quick-Jump Pathway Links */}
+            <div className="mt-8 border-t border-line pt-5">
+              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Popular Pathways
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {QUICK_PATHWAYS.map((pathway) => (
+                  <Link
+                    key={pathway}
+                    to="/courses"
+                    className="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-navy transition hover:border-teal-primary hover:bg-mint-light hover:text-teal-primary"
+                  >
+                    {pathway}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Signature Opening-Door Arch Photograph */}
+          <div className="relative lg:col-span-5">
+            <div className="relative mx-auto max-w-sm lg:max-w-[27rem]">
+              <div
+                aria-hidden="true"
+                className="arch absolute -inset-2.5 border border-mint sm:-inset-3.5"
+              />
+              <div className="arch relative aspect-[4/5] overflow-hidden bg-mint-light shadow-card">
                 <img
                   src={heroJourneyImg}
                   alt="Indian student with a backpack stepping through a sunlit open doorway toward a modern college campus"
@@ -140,34 +130,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
                 <div aria-hidden="true" className="door door-left" />
                 <div aria-hidden="true" className="door door-right" />
               </div>
-              <div className="float-soft absolute -left-2 bottom-6 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-card sm:-left-8">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint-light text-teal-primary">
-                  <i className="bx bx-door-open text-xl" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-heading text-xs font-bold text-teal-primary">Guidance first</p>
-                  <p className="text-sm font-semibold text-navy">Student to Professional</p>
+
+              <div className="mt-4 flex items-center justify-between rounded-2xl border border-line bg-white px-4 py-3 shadow-soft lg:absolute lg:-left-6 lg:bottom-6 lg:mt-0 lg:min-w-[235px]">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint-light text-teal-primary">
+                    <i className="bx bx-door-open text-xl" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-teal-primary">
+                      Guidance First
+                    </p>
+                    <p className="font-heading text-sm font-bold text-navy">
+                      Student to Professional
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-        </div>
-
-        {/* Smooth scroll indicator */}
-        <div className="mt-12 hidden justify-center lg:flex">
-          <Link
-            to="/courses"
-            aria-label="Explore Courses"
-            className="inline-flex flex-col items-center gap-1 text-xs font-medium text-muted transition hover:text-teal-primary"
-          >
-            <span>Explore courses &amp; pathways</span>
-            <motion.i
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="bx bx-chevron-down text-xl text-teal-primary"
-              aria-hidden="true"
-            />
-          </Link>
+          </div>
         </div>
       </div>
     </section>

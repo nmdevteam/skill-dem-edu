@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
           {/* Agency Pages */}
           <div>
             <h3 className="font-heading text-sm font-bold text-navy">
-              Agency Pages
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link to="/" className="text-body transition hover:text-teal-primary">Home</Link></li>
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
           {/* Popular Courses */}
           <div>
             <h3 className="font-heading text-sm font-bold text-navy">
-              Popular Courses
+              Your Next Step
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {COURSES.slice(0, 5).map((course) => (
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
           {/* Contact / Service Region */}
           <div>
             <h3 className="font-heading text-sm font-bold text-navy">
-              Service Region &amp; Contact
+              Connect With Us
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SiteLayout } from '../components/SiteLayout';
 import { SeoHead } from '../components/SeoHead';
+import { QuickEnquiryForm } from '../components/QuickEnquiryForm';
 import { HeroSection } from '../sections/HeroSection';
 import { CourseMarquee } from '../sections/CourseMarquee';
 import { HowItWorksSection } from '../sections/HowItWorksSection';
@@ -39,6 +40,83 @@ export const HomePage: React.FC = () => {
 
           <HeroSection onOpenEnquiry={() => openEnquiry()} />
           <CourseMarquee />
+
+          {/* Quick-Jump Pathway Split (Domestic India vs Study Abroad) */}
+          <section className="border-b border-line bg-white py-12 lg:py-16">
+            <div className="section-container">
+              <div className="grid gap-5 md:grid-cols-2">
+                <div className="flex flex-col justify-between rounded-3xl border border-line bg-mint-soft/60 p-7 transition hover:border-teal-primary/40 hover:bg-white hover:shadow-soft">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-primary">
+                      <i className="bx bx-map-pin text-base" aria-hidden="true" />
+                      Domestic Education
+                    </span>
+                    <h2 className="mt-2 font-heading text-2xl font-extrabold text-navy">
+                      Study in India
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-body">
+                      Compare recognised colleges and undergraduate/postgraduate degrees across
+                      Kerala and India—with clear fee and eligibility checks.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {['MBBS / AYUSH', 'BSc Nursing', 'B.Pharm / BPT', 'Engineering', 'Polytechnic', 'Arts & Science'].map(
+                        (tag) => (
+                          <Link
+                            key={tag}
+                            to="/courses"
+                            className="rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-medium text-navy transition hover:border-teal-primary hover:text-teal-primary"
+                          >
+                            {tag}
+                          </Link>
+                        )
+                      )}
+                    </div>
+                  </div>
+                  <Link
+                    to="/courses"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                  >
+                    Explore India Programmes &rarr;
+                  </Link>
+                </div>
+
+                <div className="flex flex-col justify-between rounded-3xl border border-line bg-mint-soft/60 p-7 transition hover:border-teal-primary/40 hover:bg-white hover:shadow-soft">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-navy">
+                      <i className="bx bx-globe text-base text-teal-primary" aria-hidden="true" />
+                      International Options
+                    </span>
+                    <h2 className="mt-2 font-heading text-2xl font-extrabold text-navy">
+                      Study Abroad
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-body">
+                      Thinking about MBBS abroad or postgraduate degrees overseas? Review
+                      recognition rules, budgets, and pre-departure steps calmly.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {['MBBS in Georgia', 'MBBS in Russia', "UK Master's", 'Canada', 'Australia', 'Europe'].map(
+                        (tag) => (
+                          <Link
+                            key={tag}
+                            to="/courses"
+                            className="rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-medium text-navy transition hover:border-teal-primary hover:text-teal-primary"
+                          >
+                            {tag}
+                          </Link>
+                        )
+                      )}
+                    </div>
+                  </div>
+                  <Link
+                    to="/courses"
+                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                  >
+                    Explore Abroad Pathways &rarr;
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
 
           {/* Animated Agency Pillars Strip */}
           <section className="relative border-y border-line bg-mint-soft py-10 lg:py-12">
@@ -488,71 +566,94 @@ export const HomePage: React.FC = () => {
             </div>
           </section>
 
-          {/* High-Contrast FAQ Preview Band (AEO) */}
-          <section className="border-t border-line bg-white py-16 lg:py-20">
+          {/* FAQ + Inline Consultation Form Split (Human-Crafted Trust Pattern) */}
+          <section className="border-t border-line bg-mint-soft/60 py-16 lg:py-24">
             <div className="section-container">
-              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                <div>
+              <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+                {/* Left: Common Questions */}
+                <div className="lg:col-span-6">
                   <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
                     Common Questions Before You Apply
                   </h2>
-                  <p className="mt-2 text-sm text-muted">
-                    Direct answers for students and parents exploring admissions with Skill Dem.
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+                    Direct, honest answers for students and parents exploring admissions with
+                    Skill Dem.
                   </p>
-                </div>
-                <Link
-                  to="/faqs"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
-                >
-                  View All FAQs
-                  <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
-                </Link>
-              </div>
 
-              <div className="mt-8 grid gap-3 lg:grid-cols-2">
-                {FAQS.slice(0, 4).map((faq) => {
-                  const isOpen = openFaqId === faq.id;
-                  return (
-                    <div
-                      key={faq.id}
-                      className="overflow-hidden rounded-2xl border border-line bg-white shadow-soft"
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                        className={`flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-heading text-sm font-bold transition sm:text-base ${
-                          isOpen
-                            ? 'bg-navy text-white'
-                            : 'bg-white text-navy hover:bg-mint-soft/60'
-                        }`}
-                      >
-                        <span>{faq.question}</span>
-                        <i
-                          className={`bx bx-chevron-down shrink-0 text-xl transition-transform duration-300 ${
-                            isOpen ? 'rotate-180 text-mint' : 'text-teal-primary'
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.22 }}
-                            className="overflow-hidden"
+                  <div className="mt-7 space-y-3">
+                    {FAQS.slice(0, 4).map((faq, idx) => {
+                      const isOpen = openFaqId === faq.id;
+                      return (
+                        <div
+                          key={faq.id}
+                          className="overflow-hidden rounded-2xl border border-line bg-white shadow-soft"
+                        >
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                            className={`flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-heading text-sm font-bold transition sm:text-base ${
+                              isOpen
+                                ? 'bg-navy text-white'
+                                : 'bg-white text-navy hover:bg-mint-soft/60'
+                            }`}
                           >
-                            <p className="border-t border-line/70 px-5 pb-4 pt-3 text-sm leading-relaxed text-body">
-                              {faq.answer}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
+                            <span className="flex items-center gap-3">
+                              <span
+                                className={`text-xs font-extrabold ${
+                                  isOpen ? 'text-mint' : 'text-teal-primary'
+                                }`}
+                              >
+                                0{idx + 1}
+                              </span>
+                              <span>{faq.question}</span>
+                            </span>
+                            <i
+                              className={`bx bx-chevron-down shrink-0 text-xl transition-transform duration-300 ${
+                                isOpen ? 'rotate-180 text-mint' : 'text-teal-primary'
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22 }}
+                                className="overflow-hidden"
+                              >
+                                <p className="border-t border-line/70 px-5 pb-4 pt-3 text-sm leading-relaxed text-body">
+                                  {faq.answer}
+                                </p>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <Link
+                    to="/faqs"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                  >
+                    Read all FAQs &rarr;
+                  </Link>
+                </div>
+
+                {/* Right: Grounded Inline Consultation Form */}
+                <div className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8 lg:col-span-6">
+                  <h3 className="font-heading text-xl font-bold text-navy sm:text-2xl">
+                    Request a Free Consultation
+                  </h3>
+                  <p className="mb-5 mt-1 text-sm text-muted">
+                    No pressure. Just a conversation. Your details are used only to respond to your
+                    enquiry.
+                  </p>
+                  <QuickEnquiryForm compact />
+                </div>
               </div>
             </div>
           </section>
@@ -585,11 +686,11 @@ export const HomePage: React.FC = () => {
                     Malappuram, Kerala &bull; India
                   </span>
                   <h2 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-extrabold text-white sm:text-4xl">
-                    Ready to Choose the Right Course &amp; College?
+                    Let’s Plan Your Future Together.
                   </h2>
                   <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                    Submit a quick enquiry and receive a unique reference ID. Our team will reach
-                    out to guide you step by step.
+                    No pressure. Just a clear conversation to help you choose the right course and
+                    college in Malappuram, Kerala, or across India.
                   </p>
                   <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     <motion.button
