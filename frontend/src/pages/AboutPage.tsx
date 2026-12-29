@@ -167,8 +167,8 @@ export const AboutPage: React.FC = () => {
                     Ready to Plan Your Next Academic Step?
                   </h2>
                   <p className="mt-2 max-w-xl text-sm text-white/80">
-                    Explore our 12 consultancy services or browse domestic and overseas course
-                    programmes.
+                    Explore our 11 consultancy services or browse domestic course programmes across
+                    India.
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3">

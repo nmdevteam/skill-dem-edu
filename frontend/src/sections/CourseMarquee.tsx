@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const COURSES = ['MBBS', 'BDS', 'BSc Nursing', 'B.Pharm', 'BPT', 'Engineering', 'Polytechnic', 'Arts & Science', 'Commerce', 'MBBS Abroad'];
+const COURSES = ['MBBS', 'BDS', 'BSc Nursing', 'B.Pharm', 'BPT', 'BOT', 'Engineering', 'Polytechnic', 'Arts & Science', 'Commerce'];
 
 /** Endless band of course names. The second copy only exists to make the loop seamless. */
 export const CourseMarquee: React.FC = () => (

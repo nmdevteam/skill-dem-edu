@@ -55,7 +55,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenEnquiry }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-50 isolate w-full transition-shadow duration-300 ${
+          scrolled ? 'bg-white shadow-soft' : 'bg-white'
+        }`}
+      >
         {/* Subtle Domestic Agency Info Strip */}
         <div className="hidden border-b border-line bg-navy text-white sm:block">
           <div className="section-container flex h-8 items-center justify-between text-[11px] font-medium tracking-wide text-white/90">

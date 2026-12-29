@@ -2,14 +2,12 @@ import type { BlogPost } from '../types';
 import plusTwoKeralaImg from '../assets/blogs/plus-two-kerala.jpg';
 import healthcareOptionsImg from '../assets/blogs/healthcare-options.jpg';
 import collegeVerificationImg from '../assets/blogs/college-verification.jpg';
-import mbbsAbroadGuideImg from '../assets/blogs/mbbs-abroad-guide.jpg';
 import engineeringVsDiplomaImg from '../assets/blogs/engineering-vs-diploma.jpg';
 
 export const BLOG_CATEGORIES = [
   'All',
   'Course Planning',
   'Healthcare Admissions',
-  'Study Abroad',
   'Parent Guide',
 ] as const;
 
@@ -48,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
         bullets: [
           'Which Plus Two subjects did the student enjoy studying without constant pressure?',
           'Does the student prefer clinical/practical environments, lab work, technology, business, or creative roles?',
-          'Is the family comfortable with studying inside Kerala, elsewhere in India, or evaluating overseas pathways?',
+          'Is the family comfortable with studying inside Kerala or in another Indian state?',
           'What is the realistic multi-year budget including tuition, hostel, exam fees, and travel?',
         ],
       },
@@ -148,46 +146,6 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     reminderNote:
       'Never rely solely on verbal assurances. Confirm all approvals, fees, and policies directly with the admitting college or university.',
-  },
-  {
-    slug: 'mbbs-abroad-checklist-indian-students',
-    title: 'MBBS Abroad Checklist: Key Questions Every Indian Student & Parent Should Ask',
-    category: 'Study Abroad',
-    excerpt:
-      'Considering MBBS in Georgia, Russia, or Europe? Here is a grounded checklist covering language of instruction, licensing rules, recognition, and living costs.',
-    publishedAt: '2026-03-18',
-    readTime: '6 min read',
-    author: 'Skill Dem Editorial Team',
-    icon: 'bx-globe',
-    accentGradient: 'from-[#102A36] via-[#159B83] to-[#102A36]',
-    image: mbbsAbroadGuideImg,
-    keyTakeaways: [
-      'Confirm the medium of instruction, clinical rotation language requirements, and total course duration.',
-      'Review current Indian medical licensing examination rules before deciding on any overseas university.',
-      'Plan full-duration budgets including accommodation, insurance, flights, and currency fluctuation.',
-    ],
-    sections: [
-      {
-        heading: 'Evaluate Beyond Low Tuition Headlines',
-        paragraphs: [
-          'Overseas medical education can be a viable option for prepared students, but decisions should never rest solely on first-year tuition flyers. Families need a complete view of total multi-year living expenses, academic support, clinical exposure, and post-graduation licensing obligations.',
-        ],
-      },
-      {
-        heading: 'Essential Questions Before Applying Overseas',
-        paragraphs: [
-          'Bring these checklist questions to your counselling session or university interaction:',
-        ],
-        bullets: [
-          'Is the entire academic programme and clinical training delivered in English, and what local language support is provided for patient interaction?',
-          'How does the programme structure align with current statutory medical licensing guidelines for returning Indian graduates?',
-          'What are the realistic annual living, hostel, medical insurance, and travel costs?',
-          'What is the official visa, documentation, and pre-departure schedule?',
-        ],
-      },
-    ],
-    reminderNote:
-      'Overseas university admissions, visas, and medical licensing rules are governed strictly by the respective universities and official authorities.',
   },
   {
     slug: 'engineering-vs-polytechnic-diploma-india',

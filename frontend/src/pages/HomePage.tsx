@@ -16,17 +16,20 @@ import { fadeUp, staggerContainer, viewportOnce } from '../animations/motion';
 
 const HOME_PROGRAMME_TABS = [
   { id: 'all', label: `All (${PROGRAMMES.length})` },
-  { id: 'domestic', label: 'Domestic (India)' },
-  { id: 'abroad', label: 'Study Abroad' },
+  { id: 'health', label: 'Medical & Nursing' },
+  { id: 'other', label: 'Tech, Diploma & Arts' },
 ] as const;
 
 export const HomePage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'domestic' | 'abroad'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'health' | 'other'>('all');
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0]?.id ?? '');
 
   const visibleProgrammes = useMemo(() => {
-    if (activeTab === 'all') return PROGRAMMES.slice(0, 6);
-    return PROGRAMMES.filter((item) => item.scope === activeTab);
+    if (activeTab === 'all') return PROGRAMMES;
+    return PROGRAMMES.filter((item) => {
+      const isHealth = item.id === 'medical-neet-ayush' || item.id === 'paramedical-nursing';
+      return activeTab === 'health' ? isHealth : !isHealth;
+    });
   }, [activeTab]);
 
   return (
@@ -40,14 +43,14 @@ export const HomePage: React.FC = () => {
             path="/"
           />
 
-          <div className="relative">
+          <div className="relative isolate z-10">
             {/* Panel 0: Hero (Full viewport 100svh) + Marquee */}
             <StackedPanel index={0} isFirst surfaceClassName="bg-white">
               <HeroSection onOpenEnquiry={() => openEnquiry()} />
               <CourseMarquee />
             </StackedPanel>
 
-            {/* Panel 1: Quick-Jump Pathway Split */}
+            {/* Panel 1: Quick-Jump Domestic Pathways Split */}
             <StackedPanel index={1} surfaceClassName="bg-white">
               <section className="py-12 lg:py-16">
             <div className="section-container">
@@ -55,18 +58,18 @@ export const HomePage: React.FC = () => {
                 <div className="flex flex-col justify-between rounded-3xl border border-line bg-mint-soft/60 p-7 transition hover:border-teal-primary/40 hover:bg-white hover:shadow-soft">
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-primary">
-                      <i className="bx bx-map-pin text-base" aria-hidden="true" />
-                      Domestic Education
+                      <i className="bx bx-plus-medical text-base" aria-hidden="true" />
+                      Healthcare &amp; Medical
                     </span>
                     <h2 className="mt-2 font-heading text-2xl font-extrabold text-navy">
-                      Study in India
+                      Medical, Nursing &amp; Allied Health
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-body">
-                      Compare recognised colleges and undergraduate/postgraduate degrees across
-                      Kerala and India—with clear fee and eligibility checks.
+                      Compare recognised medical, AYUSH, nursing, pharmacy, and rehabilitation
+                      colleges in Kerala and across India—with clear fee and eligibility checks.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {['MBBS / AYUSH', 'BSc Nursing', 'B.Pharm / BPT', 'Engineering', 'Polytechnic', 'Arts & Science'].map(
+                      {['MBBS / BDS', 'AYUSH', 'BSc Nursing', 'B.Pharm', 'BPT / BOT', 'Optometry'].map(
                         (tag) => (
                           <Link
                             key={tag}
@@ -83,25 +86,25 @@ export const HomePage: React.FC = () => {
                     to="/courses"
                     className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
                   >
-                    Explore India Programmes &rarr;
+                    Explore Healthcare Programmes &rarr;
                   </Link>
                 </div>
 
                 <div className="flex flex-col justify-between rounded-3xl border border-line bg-mint-soft/60 p-7 transition hover:border-teal-primary/40 hover:bg-white hover:shadow-soft">
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-navy">
-                      <i className="bx bx-globe text-base text-teal-primary" aria-hidden="true" />
-                      International Options
+                      <i className="bx bx-buildings text-base text-teal-primary" aria-hidden="true" />
+                      Engineering, Diploma &amp; Degree
                     </span>
                     <h2 className="mt-2 font-heading text-2xl font-extrabold text-navy">
-                      Study Abroad
+                      Technical &amp; Degree Programmes in India
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-body">
-                      Thinking about MBBS abroad or postgraduate degrees overseas? Review
-                      recognition rules, budgets, and pre-departure steps calmly.
+                      Explore engineering, AI, polytechnic diplomas, arts, science, commerce, and
+                      management pathways across trusted Indian campuses.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
-                      {['MBBS in Georgia', 'MBBS in Russia', "UK Master's", 'Canada', 'Australia', 'Europe'].map(
+                      {['B.Tech / CS / AI', 'Robotics', 'Polytechnic', 'BBA / BCom', 'BCA', 'BA / BSc'].map(
                         (tag) => (
                           <Link
                             key={tag}
@@ -118,7 +121,7 @@ export const HomePage: React.FC = () => {
                     to="/courses"
                     className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
                   >
-                    Explore Abroad Pathways &rarr;
+                    Explore All India Programmes &rarr;
                   </Link>
                 </div>
               </div>
@@ -151,7 +154,7 @@ export const HomePage: React.FC = () => {
                   {
                     icon: 'bx-plus-medical',
                     title: 'Medical & Allied Focus',
-                    text: 'Guidance across Medical, Nursing, Engineering & Abroad.',
+                    text: 'Guidance across Medical, Nursing, Engineering & Degrees in India.',
                   },
                   {
                     icon: 'bx-shield-quarter',
@@ -358,10 +361,10 @@ export const HomePage: React.FC = () => {
               >
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
-                    Study Pathways in India &amp; Abroad
+                    Study Pathways in India
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-body sm:text-base">
-                    Filter by destination to compare programme streams and request current
+                    Filter by stream to compare domestic programmes and ask about current
                     admission dates.
                   </p>
                 </div>

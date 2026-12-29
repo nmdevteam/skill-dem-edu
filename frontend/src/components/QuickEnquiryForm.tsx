@@ -18,7 +18,6 @@ const PREFERRED_LOCATIONS = [
   'Karnataka (Bengaluru / Mangaluru / Manipal)',
   'Tamil Nadu (Chennai / Coimbatore / Vellore)',
   'Other Indian State',
-  'Study Abroad (MBBS / Master’s)',
   'Not decided yet',
 ] as const;
 
@@ -38,7 +37,7 @@ const enquirySchema = z.object({
       'Enter a valid 10-digit Indian mobile number (with or without +91).'
     ),
   educationType: z.enum(EDUCATION_TYPES, {
-    errorMap: () => ({ message: 'Please select UG, PG, Diploma, or Study Abroad.' }),
+    errorMap: () => ({ message: 'Please select UG, PG, Diploma, or Other Domestic Course.' }),
   }),
   preferredLocation: z
     .string()

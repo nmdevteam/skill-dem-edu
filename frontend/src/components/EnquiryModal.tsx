@@ -35,10 +35,10 @@ const ENQUIRY_SEGMENTS: {
     hint: 'Unsure which degree fits after Plus Two?',
   },
   {
-    id: 'abroad',
-    label: 'Study Abroad',
-    purpose: 'Other',
-    hint: 'MBBS Abroad & Overseas Master’s questions',
+    id: 'admission',
+    label: 'Admission Support',
+    purpose: 'Admission Process Support',
+    hint: 'Documents, timelines, and step-by-step admission help in India',
   },
 ];
 
@@ -60,7 +60,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   useEffect(() => {
     if (defaultPurpose === 'Healthcare Course Enquiry') setSelectedSegment('healthcare');
     else if (defaultPurpose === 'Course Selection Guidance') setSelectedSegment('course');
-    else if (defaultPurpose === 'Other') setSelectedSegment('abroad');
+    else if (defaultPurpose === 'Admission Process Support') setSelectedSegment('admission');
     else if (defaultPurpose === 'College Admission Enquiry') setSelectedSegment('domestic');
   }, [defaultPurpose]);
 

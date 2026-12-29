@@ -23,7 +23,7 @@ export const EDUCATION_TYPES = [
   'UG (Undergraduate)',
   'PG (Postgraduate)',
   'Diploma / Polytechnic',
-  'MBBS / Study Abroad',
+  'Other Domestic Course',
 ] as const;
 
 export type EducationType = (typeof EDUCATION_TYPES)[number];
@@ -71,8 +71,8 @@ export interface CourseItem {
 export interface ProgrammeItem {
   id: string;
   title: string;
-  studyType: 'STUDY IN INDIA' | 'STUDY ABROAD';
-  scope: 'domestic' | 'abroad';
+  studyType: 'STUDY IN INDIA';
+  scope: 'domestic';
   specializationsCount: number;
   summary: string;
   degrees: string[];
@@ -87,7 +87,7 @@ export interface ProgrammeItem {
 export interface BlogPost {
   slug: string;
   title: string;
-  category: 'Course Planning' | 'Healthcare Admissions' | 'Study Abroad' | 'Parent Guide';
+  category: 'Course Planning' | 'Healthcare Admissions' | 'Parent Guide';
   excerpt: string;
   publishedAt: string;
   readTime: string;

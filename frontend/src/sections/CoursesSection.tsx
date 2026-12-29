@@ -10,19 +10,23 @@ interface CoursesSectionProps {
 
 const SCOPE_TABS = [
   { id: 'all', label: `All Programmes (${PROGRAMMES.length})` },
-  { id: 'domestic', label: 'Domestic (India)' },
-  { id: 'abroad', label: 'Overseas & Abroad' },
+  { id: 'health', label: 'Medical & Allied Health' },
+  { id: 'tech', label: 'Engineering, Diploma & Arts' },
 ] as const;
 
 export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse }) => {
-  const [selectedScope, setSelectedScope] = useState<'all' | 'domestic' | 'abroad'>('all');
+  const [selectedScope, setSelectedScope] = useState<'all' | 'health' | 'tech'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeProgramme, setActiveProgramme] = useState<ProgrammeItem | null>(null);
 
   const filteredProgrammes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return PROGRAMMES.filter((item) => {
-      const matchesScope = selectedScope === 'all' || item.scope === selectedScope;
+      const isHealth = item.id === 'medical-neet-ayush' || item.id === 'paramedical-nursing';
+      const matchesScope =
+        selectedScope === 'all' ||
+        (selectedScope === 'health' && isHealth) ||
+        (selectedScope === 'tech' && !isHealth);
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||

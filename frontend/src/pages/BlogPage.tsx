@@ -31,8 +31,8 @@ export const BlogPage: React.FC = () => {
         <>
           <SeoHead
             title="Education Blog & Insights | Skill Dem Malappuram, Kerala & India"
-            description="Practical guides for students and parents in Malappuram, Kerala and across India on course selection after Plus Two, healthcare admissions, MBBS abroad checklists, and verifying colleges."
-            keywords="education blog Kerala, Plus Two course guide Malappuram, college verification guide India, MBBS abroad checklist"
+            description="Practical guides for students and parents in Malappuram, Kerala and across India on course selection after Plus Two, healthcare admissions, and verifying colleges."
+            keywords="education blog Kerala, Plus Two course guide Malappuram, college verification guide India"
             path="/blog"
           />
 

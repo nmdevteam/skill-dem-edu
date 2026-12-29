@@ -12,7 +12,7 @@ const QUICK_PATHWAYS = [
   'Nursing & Allied',
   'Engineering',
   'Arts & Science',
-  'MBBS Abroad',
+  'Polytechnic Diploma',
 ];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
@@ -86,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
                 to="/courses"
                 className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-navy underline decoration-mint decoration-2 underline-offset-4 transition hover:text-teal-primary hover:decoration-teal-primary sm:text-base"
               >
-                Browse India &amp; Abroad Courses
+                Browse Courses in India
                 <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
               </Link>
             </motion.div>

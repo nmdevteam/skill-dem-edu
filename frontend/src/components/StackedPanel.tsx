@@ -1,22 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 interface StackedPanelProps {
-  /** Strictly increasing stacking order so each new panel glides over the previous one. */
+  /** Strictly increasing stacking order inside the isolated homepage panel stack. */
   index: number;
-  /** Keep Hero flush at top without rounded overlap lip. */
+  /** Keep Hero flush beneath the navbar without rounded overlap lip. */
   isFirst?: boolean;
   /** Match the panel background so rounded top corners never show gaps. */
   surfaceClassName?: string;
   children: React.ReactNode;
 }
 
+const getNavbarHeight = (): number => {
+  const header = document.querySelector('header');
+  if (!header) return 0;
+  return Math.ceil(header.getBoundingClientRect().height);
+};
+
 /**
  * Full-screen stacked reveal panel for the Homepage only.
  *
- * Uses dynamic negative sticky `top` (`min(0, viewportHeight - panelHeight)`)
- * so short sections pin immediately at `top: 0` while taller sections scroll
- * completely and naturally before locking and allowing the next panel to glide
- * up over them. Respects `prefers-reduced-motion`.
+ * Accounts for the live sticky navbar height so pinned panels stop cleanly
+ * beneath the navbar instead of sliding under it and hiding headings/CTAs.
+ * Tall panels (> available viewport) lock at their bottom edge so all content
+ * scrolls naturally without clipping.
  */
 export const StackedPanel: React.FC<StackedPanelProps> = ({
   index,
@@ -43,15 +49,25 @@ export const StackedPanel: React.FC<StackedPanelProps> = ({
 
     const recalc = () => {
       const vh = window.innerHeight;
+      const navH = getNavbarHeight();
+      const availableHeight = vh - navH;
       const height = el.getBoundingClientRect().height;
-      // Pin at top for <= 100vh panels; pin at bottom edge for taller panels so nothing is clipped.
-      setStickyTop(height > vh ? Math.round(vh - height) : 0);
+
+      // Short panels pin directly below the navbar; tall panels scroll naturally
+      // until their bottom edge meets the viewport bottom before locking.
+      if (height <= availableHeight) {
+        setStickyTop(navH);
+      } else {
+        setStickyTop(Math.round(vh - height));
+      }
     };
 
     recalc();
 
     const ro = new ResizeObserver(recalc);
     ro.observe(el);
+    const header = document.querySelector('header');
+    if (header) ro.observe(header);
     window.addEventListener('resize', recalc, { passive: true });
 
     return () => {
@@ -74,8 +90,8 @@ export const StackedPanel: React.FC<StackedPanelProps> = ({
       }
       className={`relative w-full ${surfaceClassName} ${
         isFirst
-          ? 'min-h-[100svh]'
-          : 'rounded-t-[1.75rem] shadow-[0_-18px_48px_rgba(16,42,54,0.10)] sm:rounded-t-[2.25rem]'
+          ? ''
+          : 'rounded-t-[1.75rem] shadow-[0_-18px_48px_rgba(16,42,54,0.12)] sm:rounded-t-[2.25rem]'
       } transition-shadow duration-300`}
     >
       {children}

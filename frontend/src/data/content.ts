@@ -4,8 +4,6 @@ import nursingImg from '../assets/courses/nursing.jpg';
 import engineeringImg from '../assets/courses/engineering.jpg';
 import artsScienceImg from '../assets/courses/arts-science.jpg';
 import polytechnicImg from '../assets/courses/polytechnic.jpg';
-import mbbsAbroadImg from '../assets/courses/mbbs-abroad.jpg';
-import overseasImg from '../assets/courses/overseas.jpg';
 
 export const PROGRAMMES: ProgrammeItem[] = [
   {
@@ -138,53 +136,6 @@ export const PROGRAMMES: ProgrammeItem[] = [
     icon: 'bx-cog',
     accentGradient: 'from-[#1b5e5a] via-[#159B83] to-[#20AE91]',
     image: polytechnicImg,
-  },
-  {
-    id: 'mbbs-abroad',
-    title: 'MBBS Abroad',
-    studyType: 'STUDY ABROAD',
-    scope: 'abroad',
-    specializationsCount: 4,
-    summary:
-      'Guidance for students considering MBBS study options in Georgia, Russia, and Europe.',
-    degrees: [
-      'MBBS in Georgia',
-      'MBBS in Russia',
-      'MBBS in European Universities',
-      'Medical programmes abroad',
-    ],
-    admissionNote:
-      'Includes orientation on application documentation, budget planning, and medical licensing pathway questions.',
-    durationNote: 'Typically 5 to 6 years depending on destination country and university.',
-    verificationNote:
-      'Always verify university recognition, medium of instruction, visa rules, and licensing requirements with official authorities.',
-    icon: 'bx-world',
-    accentGradient: 'from-[#102A36] via-[#264653] to-[#102A36]',
-    image: mbbsAbroadImg,
-  },
-  {
-    id: 'overseas-education-masters',
-    title: "Overseas Education & Master's",
-    studyType: 'STUDY ABROAD',
-    scope: 'abroad',
-    specializationsCount: 5,
-    summary:
-      "Master's programmes and general overseas education guidance for UK, Canada, Australia, and Europe.",
-    degrees: [
-      "1-Year Master's in UK",
-      "Master's in Canada",
-      "Master's in Australia",
-      "Master's in Europe",
-      'Undergraduate programme options',
-    ],
-    admissionNote:
-      'Covers general course comparison, document checklists, finance planning, and pre-departure orientation.',
-    durationNote: 'Typically 1 to 2 years for Master’s programmes (varies by country).',
-    verificationNote:
-      'Admissions, scholarships, and visas are decided strictly by the respective universities and immigration authorities.',
-    icon: 'bx-plane-alt',
-    accentGradient: 'from-[#102A36] via-[#159B83] to-[#102A36]',
-    image: overseasImg,
   },
 ];
 
@@ -367,24 +318,6 @@ export const SERVICES: ServiceItem[] = [
     enquiryPurpose: 'Course Selection Guidance',
   },
   {
-    id: 'international-educational-service',
-    title: 'International Educational Service',
-    description:
-      'Guidance for overseas education pathways, including MBBS abroad and postgraduate study options.',
-    deliverables: [
-      'Questions About Institutional Recognition',
-      '1-Year Masters in the UK, Canada & Europe',
-      'Visa and Application Information Guidance',
-      'Education Finance Documentation Guidance',
-      'Pre-Departure Planning Discussions',
-      'Medical Licensing Pathway Questions',
-    ],
-    detailNote:
-      'Skill Dem provides guidance for students considering MBBS abroad and postgraduate study in destinations such as the UK, Canada, Australia, and Europe. Support may include course discussions, application documentation, and general pre-departure guidance; institutions and authorities decide eligibility, visas, and admissions.',
-    icon: 'bx-globe',
-    enquiryPurpose: 'Other',
-  },
-  {
     id: 'scholarship-assistance',
     title: 'Scholarship Assistance',
     description:
@@ -406,7 +339,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'support-and-assistance',
     title: 'Support And Assistance',
     description:
-      'Practical guidance for documentation, travel planning, and settling into a domestic or overseas study pathway.',
+      'Practical guidance for documentation, travel planning, and settling into a domestic college pathway in India.',
     deliverables: [
       'Campus and Hostel Enquiry Checklists',
       'Migration and Eligibility Information',
@@ -416,7 +349,7 @@ export const SERVICES: ServiceItem[] = [
       'Student Settling-In Discussions',
     ],
     detailNote:
-      'Support and assistance may include document checklists, travel or pre-departure planning, and parent communication guidance throughout the transition into college life.',
+      'Support and assistance may include document checklists, hostel enquiries, and parent communication guidance throughout the transition into college life in India.',
     icon: 'bx-support',
     enquiryPurpose: 'Admission Process Support',
   },
