@@ -6,8 +6,9 @@ import { SeoHead } from '../components/SeoHead';
 import { HeroSection } from '../sections/HeroSection';
 import { CourseMarquee } from '../sections/CourseMarquee';
 import { HowItWorksSection } from '../sections/HowItWorksSection';
-import { PROGRAMMES, SERVICES, WHY_CHOOSE_FEATURES } from '../data/content';
+import { PROGRAMMES, SERVICES, WHY_CHOOSE_FEATURES, FAQS } from '../data/content';
 import { BLOG_POSTS } from '../data/blogs';
+import aboutGuidanceImg from '../assets/about-guidance.jpg';
 import { fadeUp, staggerContainer, viewportOnce } from '../animations/motion';
 
 const HOME_PROGRAMME_TABS = [
@@ -18,6 +19,7 @@ const HOME_PROGRAMME_TABS = [
 
 export const HomePage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'domestic' | 'abroad'>('all');
+  const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0]?.id ?? '');
 
   const visibleProgrammes = useMemo(() => {
     if (activeTab === 'all') return PROGRAMMES.slice(0, 6);
@@ -162,6 +164,91 @@ export const HomePage: React.FC = () => {
                     </button>
                   </motion.article>
                 ))}
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Dark-Navy Value Proposition Anchor Band */}
+          <section className="relative overflow-hidden bg-navy py-16 text-white lg:py-24">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-teal-primary/20 blur-3xl"
+            />
+            <div className="section-container relative z-10 grid items-center gap-12 lg:grid-cols-12">
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="lg:col-span-7"
+              >
+                <div className="mb-4 h-1 w-14 rounded-full bg-mint" aria-hidden="true" />
+                <h2 className="font-heading text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                  Why Higher Domestic{' '}
+                  <span className="text-mint">Education in India?</span>
+                </h2>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+                  Studying in India offers recognised degree pathways, family accessibility, and
+                  practical affordability—when paired with careful verification before applying.
+                </p>
+
+                <div className="mt-8 space-y-4">
+                  {[
+                    {
+                      icon: 'bx-check-shield',
+                      title: 'Recognition & Quality Checks',
+                      desc: 'We help families review official university affiliations and statutory council approvals before choosing a college.',
+                    },
+                    {
+                      icon: 'bx-wallet',
+                      title: 'Budget-Aware Planning',
+                      desc: 'Compare published tuition fees, hostel costs, and scholarship options calmly across Kerala and India.',
+                    },
+                    {
+                      icon: 'bx-home-heart',
+                      title: 'Closer to Family & Support',
+                      desc: 'Choose campus locations across Malappuram, Kerala, or major Indian cities that match your family comfort.',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition hover:bg-white/10"
+                    >
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-teal-primary shadow-sm">
+                        <i className={`bx ${item.icon} text-2xl`} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="font-heading text-base font-bold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-white/75 sm:text-sm">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="lg:col-span-5"
+              >
+                <div className="relative mx-auto max-w-md">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-3 -right-3 h-full w-full rounded-3xl bg-teal-primary/35"
+                  />
+                  <img
+                    src={aboutGuidanceImg}
+                    alt="Education counsellor guiding an Indian student and parent"
+                    loading="lazy"
+                    className="relative aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-white/20"
+                  />
+                </div>
               </motion.div>
             </div>
           </section>
@@ -397,6 +484,75 @@ export const HomePage: React.FC = () => {
                     </motion.div>
                   ))}
                 </motion.div>
+              </div>
+            </div>
+          </section>
+
+          {/* High-Contrast FAQ Preview Band (AEO) */}
+          <section className="border-t border-line bg-white py-16 lg:py-20">
+            <div className="section-container">
+              <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                    Common Questions Before You Apply
+                  </h2>
+                  <p className="mt-2 text-sm text-muted">
+                    Direct answers for students and parents exploring admissions with Skill Dem.
+                  </p>
+                </div>
+                <Link
+                  to="/faqs"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-primary hover:underline"
+                >
+                  View All FAQs
+                  <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-8 grid gap-3 lg:grid-cols-2">
+                {FAQS.slice(0, 4).map((faq) => {
+                  const isOpen = openFaqId === faq.id;
+                  return (
+                    <div
+                      key={faq.id}
+                      className="overflow-hidden rounded-2xl border border-line bg-white shadow-soft"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                        className={`flex w-full items-center justify-between gap-3 px-5 py-4 text-left font-heading text-sm font-bold transition sm:text-base ${
+                          isOpen
+                            ? 'bg-navy text-white'
+                            : 'bg-white text-navy hover:bg-mint-soft/60'
+                        }`}
+                      >
+                        <span>{faq.question}</span>
+                        <i
+                          className={`bx bx-chevron-down shrink-0 text-xl transition-transform duration-300 ${
+                            isOpen ? 'rotate-180 text-mint' : 'text-teal-primary'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="border-t border-line/70 px-5 pb-4 pt-3 text-sm leading-relaxed text-body">
+                              {faq.answer}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </section>

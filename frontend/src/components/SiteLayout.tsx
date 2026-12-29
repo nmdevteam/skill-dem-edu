@@ -40,6 +40,18 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
 
       <Footer />
 
+      {/* Persistent Desktop Right-Edge Quick Enquiry Handle */}
+      <button
+        type="button"
+        onClick={() => openEnquiry()}
+        aria-label="Open quick enquiry form"
+        className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 items-center gap-2 rounded-l-2xl bg-teal-gradient px-3 py-4 text-xs font-bold uppercase tracking-widest text-white shadow-card transition hover:-translate-x-1 lg:inline-flex"
+        style={{ writingMode: 'vertical-rl' }}
+      >
+        <i className="bx bx-message-rounded-dots rotate-90 text-base" aria-hidden="true" />
+        Enquire Now
+      </button>
+
       <MobileActionBar onOpenEnquiry={() => openEnquiry()} />
 
       <EnquiryModal

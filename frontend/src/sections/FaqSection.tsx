@@ -41,12 +41,18 @@ export const FaqSection: React.FC = () => {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${faq.id}`}
                   onClick={() => setOpenId(isOpen ? '' : faq.id)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-heading text-base font-bold text-navy transition hover:bg-mint-soft/40"
+                  className={`flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-heading text-base font-bold transition ${
+                    isOpen
+                      ? 'bg-navy text-white'
+                      : 'bg-white text-navy hover:bg-mint-soft/50'
+                  }`}
                 >
                   <span>{faq.question}</span>
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint-light text-teal-primary transition-transform duration-300 ${
-                      isOpen ? 'rotate-180' : ''
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${
+                      isOpen
+                        ? 'rotate-180 bg-white/15 text-mint'
+                        : 'bg-mint-light text-teal-primary'
                     }`}
                   >
                     <i className="bx bx-chevron-down text-xl" aria-hidden="true" />
