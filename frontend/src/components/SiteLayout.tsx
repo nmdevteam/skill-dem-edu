@@ -61,7 +61,9 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
         {typeof children === 'function' ? children({ openEnquiry }) : children}
       </main>
 
-      <Footer />
+      <div className="relative z-20 bg-mint-soft">
+        <Footer />
+      </div>
 
       {/* Persistent Desktop Right-Edge Consultation Handle */}
       <button

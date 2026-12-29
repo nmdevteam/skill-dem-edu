@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { SiteLayout } from '../components/SiteLayout';
 import { SeoHead } from '../components/SeoHead';
+import { StackedPanel } from '../components/StackedPanel';
 import { QuickEnquiryForm } from '../components/QuickEnquiryForm';
 import { HeroSection } from '../sections/HeroSection';
 import { CourseMarquee } from '../sections/CourseMarquee';
@@ -39,11 +40,16 @@ export const HomePage: React.FC = () => {
             path="/"
           />
 
-          <HeroSection onOpenEnquiry={() => openEnquiry()} />
-          <CourseMarquee />
+          <div className="relative">
+            {/* Panel 0: Hero (Full viewport 100svh) + Marquee */}
+            <StackedPanel index={0} isFirst surfaceClassName="bg-white">
+              <HeroSection onOpenEnquiry={() => openEnquiry()} />
+              <CourseMarquee />
+            </StackedPanel>
 
-          {/* Quick-Jump Pathway Split (Domestic India vs Study Abroad) */}
-          <section className="border-b border-line bg-white py-12 lg:py-16">
+            {/* Panel 1: Quick-Jump Pathway Split */}
+            <StackedPanel index={1} surfaceClassName="bg-white">
+              <section className="py-12 lg:py-16">
             <div className="section-container">
               <div className="grid gap-5 md:grid-cols-2">
                 <div className="flex flex-col justify-between rounded-3xl border border-line bg-mint-soft/60 p-7 transition hover:border-teal-primary/40 hover:bg-white hover:shadow-soft">
@@ -117,10 +123,12 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Animated Agency Pillars Strip */}
-          <section className="relative border-y border-line bg-mint-soft py-10 lg:py-12">
+            {/* Panel 2: Agency Pillars Strip */}
+            <StackedPanel index={2} surfaceClassName="bg-mint-soft">
+              <section className="relative py-12 lg:py-14">
             <div className="section-container">
               <motion.div
                 variants={staggerContainer}
@@ -168,10 +176,12 @@ export const HomePage: React.FC = () => {
                 ))}
               </motion.div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Services Preview */}
-          <section className="relative overflow-hidden bg-white py-16 lg:py-24">
+            {/* Panel 3: Services Preview */}
+            <StackedPanel index={3} surfaceClassName="bg-white">
+              <section className="relative overflow-hidden py-16 lg:py-24">
             <motion.div
               aria-hidden="true"
               animate={{ x: [0, 14, 0], y: [0, -10, 0] }}
@@ -245,10 +255,12 @@ export const HomePage: React.FC = () => {
                 ))}
               </motion.div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Dark-Navy Value Proposition Anchor Band */}
-          <section className="relative overflow-hidden bg-navy py-16 text-white lg:py-24">
+            {/* Panel 4: Dark-Navy Value Proposition Band */}
+            <StackedPanel index={4} surfaceClassName="bg-navy">
+              <section className="relative overflow-hidden py-16 text-white lg:py-24">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-teal-primary/20 blur-3xl"
@@ -330,10 +342,12 @@ export const HomePage: React.FC = () => {
                 </div>
               </motion.div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Interactive Programme Explorer Preview */}
-          <section className="relative overflow-hidden bg-mint-gradient py-16 lg:py-24">
+            {/* Panel 5: Interactive Programme Explorer */}
+            <StackedPanel index={5} surfaceClassName="bg-mint-gradient">
+              <section className="relative overflow-hidden py-16 lg:py-24">
             <div className="section-container relative z-10">
               <motion.div
                 variants={fadeUp}
@@ -443,20 +457,26 @@ export const HomePage: React.FC = () => {
                 </AnimatePresence>
               </motion.div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Top Universities in India Reference Directory */}
-          <TopUniversitiesSection
-            onAskUniversity={(universityName) =>
-              openEnquiry('College Admission Enquiry', universityName)
-            }
-          />
+            {/* Panel 6: Top Universities in India */}
+            <StackedPanel index={6} surfaceClassName="bg-white">
+              <TopUniversitiesSection
+                onAskUniversity={(universityName) =>
+                  openEnquiry('College Admission Enquiry', universityName)
+                }
+              />
+            </StackedPanel>
 
-          {/* Upgraded Scroll-Linked 4-Step Timeline */}
-          <HowItWorksSection />
+            {/* Panel 7: 4-Step Timeline */}
+            <StackedPanel index={7} surfaceClassName="bg-white">
+              <HowItWorksSection />
+            </StackedPanel>
 
-          {/* Latest Insights / Blog Preview */}
-          <section className="border-t border-line bg-mint-soft/60 py-16 lg:py-24">
+            {/* Panel 8: Latest Insights / Blog Preview */}
+            <StackedPanel index={8} surfaceClassName="bg-mint-soft">
+              <section className="py-16 lg:py-24">
             <div className="section-container">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
@@ -517,10 +537,12 @@ export const HomePage: React.FC = () => {
                 ))}
               </div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Why Choose Us Compact Highlight */}
-          <section className="bg-white py-16 lg:py-20">
+            {/* Panel 9: Why Choose Us Highlight */}
+            <StackedPanel index={9} surfaceClassName="bg-white">
+              <section className="py-16 lg:py-20">
             <div className="section-container">
               <div className="grid items-center gap-10 lg:grid-cols-12">
                 <motion.div
@@ -572,10 +594,12 @@ export const HomePage: React.FC = () => {
                 </motion.div>
               </div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* FAQ + Inline Consultation Form Split (Human-Crafted Trust Pattern) */}
-          <section className="border-t border-line bg-mint-soft/60 py-16 lg:py-24">
+            {/* Panel 10: FAQ + Inline Consultation Form Split */}
+            <StackedPanel index={10} surfaceClassName="bg-mint-soft">
+              <section className="py-16 lg:py-24">
             <div className="section-container">
               <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
                 {/* Left: Common Questions */}
@@ -664,10 +688,12 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
 
-          {/* Animated Dark Navy CTA Card */}
-          <section className="bg-white pb-16 lg:pb-24">
+            {/* Panel 11: Final CTA Band */}
+            <StackedPanel index={11} surfaceClassName="bg-white">
+              <section className="py-16 lg:py-24">
             <div className="section-container">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -721,7 +747,9 @@ export const HomePage: React.FC = () => {
                 </div>
               </motion.div>
             </div>
-          </section>
+            </section>
+            </StackedPanel>
+          </div>
         </>
       )}
     </SiteLayout>

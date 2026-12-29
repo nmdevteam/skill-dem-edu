@@ -19,7 +19,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-line bg-gradient-to-b from-white via-white to-mint-soft/70 pb-14 pt-10 sm:pt-14 lg:pb-20 lg:pt-14"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-gradient-to-b from-white via-white to-mint-soft/70 pb-14 pt-10 sm:min-h-[calc(100svh-7rem)] sm:pt-12 lg:pb-16 lg:pt-12"
     >
       {/* Subtle architectural hairline arc (restrained, human-crafted motif) */}
       <svg
