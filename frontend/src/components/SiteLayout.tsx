@@ -3,6 +3,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { EnquiryModal } from './EnquiryModal';
 import { ScrollProgressBar } from './ScrollProgressBar';
+import { MobileActionBar } from './MobileActionBar';
 import type { EnquiryPurpose } from '../types';
 
 export interface SiteLayoutRenderProps {
@@ -33,11 +34,13 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
 
       <Navbar onOpenEnquiry={() => openEnquiry()} />
 
-      <main id="main-content" className="page-enter flex-1">
+      <main id="main-content" className="page-enter flex-1 pb-20 md:pb-0">
         {typeof children === 'function' ? children({ openEnquiry }) : children}
       </main>
 
       <Footer />
+
+      <MobileActionBar onOpenEnquiry={() => openEnquiry()} />
 
       <EnquiryModal
         isOpen={modalOpen}

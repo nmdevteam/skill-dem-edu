@@ -14,16 +14,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenEnquiry }) => {
       id="home"
       className="relative overflow-hidden bg-white pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-16"
     >
-      {/* Decorative soft mint curved background shapes */}
+      {/* Decorative soft mint curved background shape */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-28 h-[520px] w-[520px] rounded-full bg-mint-light/80 blur-3xl lg:h-[680px] lg:w-[680px]"
-      />
-      <motion.div
-        aria-hidden="true"
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute left-8 top-24 hidden h-16 w-16 rounded-full bg-mint/50 blur-sm lg:block"
       />
       <svg
         aria-hidden="true"

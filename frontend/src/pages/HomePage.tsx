@@ -106,13 +106,13 @@ export const HomePage: React.FC = () => {
                 className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
               >
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
-                    <i className="bx bx-briefcase text-sm" aria-hidden="true" />
-                    Consultancy Services
-                  </span>
-                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
                     End-to-End Domestic Education Guidance
                   </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+                    Structured counselling, admission orientation, and course comparisons tailored
+                    for students and families across Kerala and India.
+                  </p>
                 </div>
                 <Link
                   to="/services"
@@ -142,7 +142,7 @@ export const HomePage: React.FC = () => {
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-light text-teal-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-teal-primary group-hover:text-white">
                         <i className={`bx ${service.icon} text-2xl`} aria-hidden="true" />
                       </span>
-                      <span className="font-heading text-xs font-extrabold tracking-widest text-mint">
+                      <span className="font-heading text-xs font-extrabold tracking-widest text-teal-primary/65">
                         0{idx + 1}
                       </span>
                     </div>
@@ -177,13 +177,13 @@ export const HomePage: React.FC = () => {
                 className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
               >
                 <div className="max-w-2xl">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
-                    <i className="bx bx-book-bookmark text-sm" aria-hidden="true" />
-                    Programmes Directory
-                  </span>
-                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
                     Study Pathways in India &amp; Abroad
                   </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-body sm:text-base">
+                    Filter by destination to compare programme streams and request current
+                    admission dates.
+                  </p>
                 </div>
                 <Link
                   to="/courses"
@@ -287,13 +287,12 @@ export const HomePage: React.FC = () => {
             <div className="section-container">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-teal-primary ring-1 ring-line">
-                    <i className="bx bx-news text-sm" aria-hidden="true" />
-                    Latest Insights
-                  </span>
-                  <h2 className="mt-3 font-heading text-3xl font-extrabold text-navy sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-extrabold text-navy sm:text-4xl">
                     Guides for Students &amp; Parents
                   </h2>
+                  <p className="mt-2 text-sm text-muted">
+                    Practical checklists to verify colleges, compare streams, and plan calmly.
+                  </p>
                 </div>
                 <Link
                   to="/blog"
@@ -358,11 +357,7 @@ export const HomePage: React.FC = () => {
                   viewport={viewportOnce}
                   className="lg:col-span-5"
                 >
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-light px-3.5 py-1 text-xs font-semibold text-teal-primary">
-                    <i className="bx bx-star text-sm" aria-hidden="true" />
-                    Why Skill Dem
-                  </span>
-                  <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
+                  <h2 className="font-heading text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
                     Honest Guidance for Students &amp; Parents.
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-body sm:text-base">
