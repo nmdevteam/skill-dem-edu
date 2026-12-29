@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { EnquiryModal } from './EnquiryModal';
@@ -14,10 +15,32 @@ interface SiteLayoutProps {
   children: React.ReactNode | ((props: SiteLayoutRenderProps) => React.ReactNode);
 }
 
+const WELCOME_POPUP_KEY = 'sd_welcome_consultation_seen';
+
 export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
+  const location = useLocation();
   const [modalOpen, setModalOpen] = useState(false);
   const [defaultPurpose, setDefaultPurpose] = useState<EnquiryPurpose | undefined>(undefined);
   const [defaultCourse, setDefaultCourse] = useState<string | undefined>(undefined);
+
+  // Show the consultation form automatically once per browser session on first site open
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin')) return;
+    try {
+      if (sessionStorage.getItem(WELCOME_POPUP_KEY)) return;
+    } catch {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setModalOpen(true);
+      try {
+        sessionStorage.setItem(WELCOME_POPUP_KEY, '1');
+      } catch {
+        // Ignore storage errors
+      }
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, [location.pathname]);
 
   const openEnquiry = (purpose?: EnquiryPurpose, course?: string) => {
     setDefaultPurpose(purpose);
@@ -40,16 +63,16 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
 
       <Footer />
 
-      {/* Persistent Desktop Right-Edge Quick Enquiry Handle */}
+      {/* Persistent Desktop Right-Edge Consultation Handle */}
       <button
         type="button"
         onClick={() => openEnquiry()}
-        aria-label="Open quick enquiry form"
+        aria-label="Open consultation form"
         className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 items-center gap-2 rounded-l-2xl bg-teal-gradient px-3 py-4 text-xs font-bold uppercase tracking-widest text-white shadow-card transition hover:-translate-x-1 lg:inline-flex"
         style={{ writingMode: 'vertical-rl' }}
       >
         <i className="bx bx-message-rounded-dots rotate-90 text-base" aria-hidden="true" />
-        Enquire Now
+        Free Guidance
       </button>
 
       <MobileActionBar onOpenEnquiry={() => openEnquiry()} />

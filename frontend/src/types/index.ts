@@ -19,12 +19,23 @@ export const ENQUIRY_STATUSES = [
 
 export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
 
+export const EDUCATION_TYPES = [
+  'UG (Undergraduate)',
+  'PG (Postgraduate)',
+  'Diploma / Polytechnic',
+  'MBBS / Study Abroad',
+] as const;
+
+export type EducationType = (typeof EDUCATION_TYPES)[number];
+
 export interface EnquiryRecord {
   id: string;
   referenceId: string;
   fullName: string;
   email: string;
   mobileNumber: string;
+  educationType: EducationType | null;
+  preferredLocation: string | null;
   purpose: EnquiryPurpose;
   courseInterest: string | null;
   message: string | null;

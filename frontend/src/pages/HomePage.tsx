@@ -7,6 +7,7 @@ import { QuickEnquiryForm } from '../components/QuickEnquiryForm';
 import { HeroSection } from '../sections/HeroSection';
 import { CourseMarquee } from '../sections/CourseMarquee';
 import { HowItWorksSection } from '../sections/HowItWorksSection';
+import { TopUniversitiesSection } from '../sections/TopUniversitiesSection';
 import { PROGRAMMES, SERVICES, WHY_CHOOSE_FEATURES, FAQS } from '../data/content';
 import { BLOG_POSTS } from '../data/blogs';
 import aboutGuidanceImg from '../assets/about-guidance.jpg';
@@ -443,6 +444,13 @@ export const HomePage: React.FC = () => {
               </motion.div>
             </div>
           </section>
+
+          {/* Top Universities in India Reference Directory */}
+          <TopUniversitiesSection
+            onAskUniversity={(universityName) =>
+              openEnquiry('College Admission Enquiry', universityName)
+            }
+          />
 
           {/* Upgraded Scroll-Linked 4-Step Timeline */}
           <HowItWorksSection />

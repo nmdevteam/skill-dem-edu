@@ -10,7 +10,13 @@ import {
   getFirebaseDatabase,
   isFirebaseConfigured,
 } from '../config/firebase';
-import type { EnquiryPurpose, EnquiryRecord, EnquiryStats, EnquiryStatus } from '../types';
+import type {
+  EducationType,
+  EnquiryPurpose,
+  EnquiryRecord,
+  EnquiryStats,
+  EnquiryStatus,
+} from '../types';
 
 export class ApiError extends Error {
   status: number;
@@ -35,6 +41,8 @@ export interface SubmitEnquiryPayload {
   fullName: string;
   email: string;
   mobileNumber: string;
+  educationType: EducationType;
+  preferredLocation: string;
   purpose: EnquiryPurpose;
   courseInterest?: string;
   message?: string;
@@ -124,6 +132,8 @@ export const submitEnquiry = async (
     fullName: sanitizeText(payload.fullName),
     email: sanitizeText(payload.email).toLowerCase(),
     mobileNumber: normalizeIndianMobile(payload.mobileNumber),
+    educationType: payload.educationType,
+    preferredLocation: sanitizeText(payload.preferredLocation).slice(0, 120),
     purpose: payload.purpose,
     courseInterest: payload.courseInterest ? sanitizeText(payload.courseInterest).slice(0, 120) : null,
     message: payload.message ? sanitizeText(payload.message).slice(0, 1000) : null,
@@ -221,6 +231,8 @@ const loadAllEnquiriesRaw = async (): Promise<EnquiryRecord[]> => {
     fullName: String(value.fullName || ''),
     email: String(value.email || ''),
     mobileNumber: String(value.mobileNumber || ''),
+    educationType: (value.educationType as EducationType) || null,
+    preferredLocation: value.preferredLocation ? String(value.preferredLocation) : null,
     purpose: (value.purpose || 'Other') as EnquiryPurpose,
     courseInterest: value.courseInterest ? String(value.courseInterest) : null,
     message: value.message ? String(value.message) : null,
@@ -338,6 +350,8 @@ export const updateAdminEnquiry = async (
     fullName: String(value.fullName || ''),
     email: String(value.email || ''),
     mobileNumber: String(value.mobileNumber || ''),
+    educationType: (value.educationType as EducationType) || null,
+    preferredLocation: value.preferredLocation ? String(value.preferredLocation) : null,
     purpose: (value.purpose || 'Other') as EnquiryPurpose,
     courseInterest: value.courseInterest ? String(value.courseInterest) : null,
     message: value.message ? String(value.message) : null,
@@ -366,6 +380,8 @@ export const downloadEnquiriesCsv = async (params: {
     'Full Name',
     'Email',
     'Mobile Number',
+    'Education Type',
+    'Preferred Location',
     'Purpose',
     'Course Interest',
     'Status',
@@ -380,6 +396,8 @@ export const downloadEnquiriesCsv = async (params: {
       item.fullName,
       item.email,
       item.mobileNumber,
+      item.educationType,
+      item.preferredLocation,
       item.purpose,
       item.courseInterest,
       item.status,

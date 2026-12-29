@@ -3,10 +3,24 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link } from 'react-router-dom';
-import { ENQUIRY_PURPOSES, type EnquiryPurpose } from '../types';
+import {
+  EDUCATION_TYPES,
+  ENQUIRY_PURPOSES,
+  type EducationType,
+  type EnquiryPurpose,
+} from '../types';
 import { ApiError, submitEnquiry } from '../services/api';
 
 const indianMobilePattern = /^(\+91[\s-]?)?[6-9]\d{9}$/;
+
+const PREFERRED_LOCATIONS = [
+  'Kerala',
+  'Karnataka (Bengaluru / Mangaluru / Manipal)',
+  'Tamil Nadu (Chennai / Coimbatore / Vellore)',
+  'Other Indian State',
+  'Study Abroad (MBBS / Master’s)',
+  'Not decided yet',
+] as const;
 
 const enquirySchema = z.object({
   fullName: z
@@ -23,8 +37,16 @@ const enquirySchema = z.object({
       (v) => indianMobilePattern.test(v),
       'Enter a valid 10-digit Indian mobile number (with or without +91).'
     ),
+  educationType: z.enum(EDUCATION_TYPES, {
+    errorMap: () => ({ message: 'Please select UG, PG, Diploma, or Study Abroad.' }),
+  }),
+  preferredLocation: z
+    .string()
+    .trim()
+    .min(2, 'Please select your preferred study location.')
+    .max(120),
   purpose: z.enum(ENQUIRY_PURPOSES, {
-    errorMap: () => ({ message: 'Please select the purpose of your enquiry.' }),
+    errorMap: () => ({ message: 'Please select how we can help you.' }),
   }),
   courseInterest: z.string().max(120).optional(),
   message: z.string().max(1000).optional(),
@@ -64,7 +86,9 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
       fullName: '',
       email: '',
       mobileNumber: '+91 ',
-      purpose: defaultPurpose ?? ('' as EnquiryPurpose),
+      educationType: '' as EducationType,
+      preferredLocation: '',
+      purpose: defaultPurpose ?? 'Course Selection Guidance',
       courseInterest: defaultCourse ?? '',
       message: '',
       privacyConsent: false,
@@ -87,6 +111,8 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         fullName: values.fullName,
         email: values.email,
         mobileNumber: values.mobileNumber,
+        educationType: values.educationType,
+        preferredLocation: values.preferredLocation,
         purpose: values.purpose,
         courseInterest: values.courseInterest?.trim() || undefined,
         message: values.message?.trim() || undefined,
@@ -98,7 +124,9 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         fullName: '',
         email: '',
         mobileNumber: '+91 ',
-        purpose: '' as EnquiryPurpose,
+        educationType: '' as EducationType,
+        preferredLocation: '',
+        purpose: 'Course Selection Guidance',
         courseInterest: '',
         message: '',
         privacyConsent: false,
@@ -129,10 +157,10 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
           <i className="bx bx-check text-3xl" aria-hidden="true" />
         </div>
         <h3 className="mt-4 font-heading text-xl font-bold text-navy">
-          Thank you for contacting Skill Dem!
+          Thank you for reaching out to Skill Dem!
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-body">
-          Your enquiry has been received successfully. Our team will contact you soon.
+          Your consultation request has been received. Our counsellor will contact you soon.
         </p>
         <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-teal-primary/30 bg-white px-4 py-2 text-sm">
           <span className="text-muted">Reference ID:</span>
@@ -144,19 +172,27 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
             onClick={() => setSubmittedRef(null)}
             className="text-sm font-semibold text-teal-primary underline-offset-4 hover:underline"
           >
-            Submit another enquiry
+            Submit another request
           </button>
         </div>
       </div>
     );
   }
 
+  const suffix = compact ? 'm' : 'p';
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-      {/* Honeypot field for spam bots */}
+      {/* Honeypot anti-spam field */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="website-hp">Website</label>
-        <input id="website-hp" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+        <label htmlFor={`website-hp-${suffix}`}>Website</label>
+        <input
+          id={`website-hp-${suffix}`}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('website')}
+        />
       </div>
 
       {serverError && (
@@ -164,22 +200,22 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
           role="alert"
           className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
-          <i className="bx bx-error-circle mt-0.5 text-lg shrink-0" aria-hidden="true" />
+          <i className="bx bx-error-circle mt-0.5 shrink-0 text-lg" aria-hidden="true" />
           <span>{serverError}</span>
         </div>
       )}
 
-      <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor={`fullName-${compact ? 'm' : 'p'}`} className="mb-1.5 block text-sm font-semibold text-navy">
+          <label htmlFor={`fullName-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
             Full Name <span className="text-teal-primary">*</span>
           </label>
           <input
-            id={`fullName-${compact ? 'm' : 'p'}`}
+            id={`fullName-${suffix}`}
             type="text"
             autoComplete="name"
-            placeholder="Enter your full name"
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+            placeholder="Your full name"
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
               errors.fullName ? 'border-red-400' : 'border-line'
             }`}
             {...register('fullName')}
@@ -190,15 +226,15 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor={`email-${compact ? 'm' : 'p'}`} className="mb-1.5 block text-sm font-semibold text-navy">
+          <label htmlFor={`email-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
             Email Address <span className="text-teal-primary">*</span>
           </label>
           <input
-            id={`email-${compact ? 'm' : 'p'}`}
+            id={`email-${suffix}`}
             type="email"
             autoComplete="email"
             placeholder="you@example.com"
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
               errors.email ? 'border-red-400' : 'border-line'
             }`}
             {...register('email')}
@@ -209,17 +245,17 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         </div>
       </div>
 
-      <div className={`grid gap-4 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor={`mobile-${compact ? 'm' : 'p'}`} className="mb-1.5 block text-sm font-semibold text-navy">
+          <label htmlFor={`mobile-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
             Mobile Number (+91) <span className="text-teal-primary">*</span>
           </label>
           <input
-            id={`mobile-${compact ? 'm' : 'p'}`}
+            id={`mobile-${suffix}`}
             type="tel"
             autoComplete="tel"
             placeholder="+91 98765 43210"
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
               errors.mobileNumber ? 'border-red-400' : 'border-line'
             }`}
             {...register('mobileNumber')}
@@ -230,17 +266,66 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         </div>
 
         <div>
-          <label htmlFor={`purpose-${compact ? 'm' : 'p'}`} className="mb-1.5 block text-sm font-semibold text-navy">
-            Purpose of Enquiry <span className="text-teal-primary">*</span>
+          <label htmlFor={`eduType-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Education Type <span className="text-teal-primary">*</span>
           </label>
           <select
-            id={`purpose-${compact ? 'm' : 'p'}`}
-            className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+            id={`eduType-${suffix}`}
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+              errors.educationType ? 'border-red-400' : 'border-line'
+            }`}
+            {...register('educationType')}
+          >
+            <option value="">Select UG / PG / Diploma</option>
+            {EDUCATION_TYPES.map((edu) => (
+              <option key={edu} value={edu}>
+                {edu}
+              </option>
+            ))}
+          </select>
+          {errors.educationType && (
+            <p className="mt-1 text-xs font-medium text-red-600">{errors.educationType.message}</p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`location-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
+            Preferred Location <span className="text-teal-primary">*</span>
+          </label>
+          <select
+            id={`location-${suffix}`}
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
+              errors.preferredLocation ? 'border-red-400' : 'border-line'
+            }`}
+            {...register('preferredLocation')}
+          >
+            <option value="">Select preferred location</option>
+            {PREFERRED_LOCATIONS.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc}
+              </option>
+            ))}
+          </select>
+          {errors.preferredLocation && (
+            <p className="mt-1 text-xs font-medium text-red-600">
+              {errors.preferredLocation.message}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor={`purpose-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
+            How Can We Help? <span className="text-teal-primary">*</span>
+          </label>
+          <select
+            id={`purpose-${suffix}`}
+            className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-navy transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint ${
               errors.purpose ? 'border-red-400' : 'border-line'
             }`}
             {...register('purpose')}
           >
-            <option value="">Select enquiry purpose</option>
             {ENQUIRY_PURPOSES.map((purpose) => (
               <option key={purpose} value={purpose}>
                 {purpose}
@@ -254,14 +339,14 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor={`course-${compact ? 'm' : 'p'}`} className="mb-1.5 block text-sm font-semibold text-navy">
-          Course Interest <span className="font-normal text-muted">(optional)</span>
+        <label htmlFor={`course-${suffix}`} className="mb-1.5 block text-sm font-semibold text-navy">
+          Course or University Interest <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
-          id={`course-${compact ? 'm' : 'p'}`}
+          id={`course-${suffix}`}
           type="text"
-          placeholder="e.g., MBBS, BSc Nursing, BPT, Optometry"
-          className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint"
+          placeholder="e.g., BSc Nursing, MBBS, B.Tech, or university name"
+          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint"
           {...register('courseInterest')}
         />
       </div>
@@ -275,7 +360,7 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
             id="message-p"
             rows={3}
             placeholder="Share your questions or preferred time to connect..."
-            className="w-full resize-none rounded-xl border border-line bg-white px-4 py-3 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint"
+            className="w-full resize-none rounded-xl border border-line bg-white px-4 py-2.5 text-sm text-navy placeholder:text-muted/70 transition focus:border-teal-primary focus:outline-none focus:ring-2 focus:ring-mint"
             {...register('message')}
           />
         </div>
@@ -290,7 +375,7 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
           />
           <span>
             I agree to share these details so Skill Dem can contact me regarding my education
-            enquiry in accordance with the{' '}
+            guidance request in accordance with the{' '}
             <Link to="/privacy-policy" className="font-semibold text-teal-primary underline">
               Privacy Policy
             </Link>
@@ -310,12 +395,12 @@ export const QuickEnquiryForm: React.FC<QuickEnquiryFormProps> = ({
         {isSubmitting ? (
           <>
             <i className="bx bx-loader-alt animate-spin text-lg" aria-hidden="true" />
-            Submitting Enquiry...
+            Sending Request...
           </>
         ) : (
           <>
-            Submit Enquiry
-            <i className="bx bx-send text-lg" aria-hidden="true" />
+            Request Free Guidance
+            <i className="bx bx-right-arrow-alt text-lg" aria-hidden="true" />
           </>
         )}
       </button>

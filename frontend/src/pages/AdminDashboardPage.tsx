@@ -372,6 +372,18 @@ export const AdminDashboardPage: React.FC = () => {
                 <p className="text-xs font-semibold uppercase text-muted">Mobile</p>
                 <p className="font-medium text-navy">{selected.mobileNumber}</p>
               </div>
+              {selected.educationType && (
+                <div>
+                  <p className="text-xs font-semibold uppercase text-muted">Education Type</p>
+                  <p className="font-medium text-navy">{selected.educationType}</p>
+                </div>
+              )}
+              {selected.preferredLocation && (
+                <div>
+                  <p className="text-xs font-semibold uppercase text-muted">Preferred Location</p>
+                  <p className="font-medium text-navy">{selected.preferredLocation}</p>
+                </div>
+              )}
               <div>
                 <p className="text-xs font-semibold uppercase text-muted">Purpose</p>
                 <p className="font-medium text-navy">{selected.purpose}</p>
